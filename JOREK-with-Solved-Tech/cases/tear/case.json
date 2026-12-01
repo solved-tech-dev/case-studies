@@ -1,0 +1,47 @@
+{
+  "case": "tear",
+  "physics": "Reduced MHD with parallel flow (model 303), large-aspect-ratio circular plasma (R/a = 10), q = 2 tearing mode",
+  "source": {
+    "program": "JOREK",
+    "revision": "eaf299a66774dc6af66a86c9fad6b369cc43a459",
+    "testcase": "tear_circ_303",
+    "url": "https://github.com/iterorganization/JOREK/tree/eaf299a66774dc6af66a86c9fad6b369cc43a459/reg_tests/testcases/tear_circ_303",
+    "changes": "poloidal grid refined; start.h5 is the equilibrium computed on the refined grid by the same revision"
+  },
+  "model": "303",
+  "config": "model=303 n_tor=3 n_coord_tor=1 l_pol_domm=0 n_plane=4 n_coord_period=1 n_period=1",
+  "input": "input/",
+  "files": {
+    "input": "63bf4aaa93810c12d5dd15e3a1b56562901e688d95b1b240481900108c0bb0f0",
+    "start.h5": "f2d51bb5a12efd073b9c18ebb003f07e12428569b6d8366c91eddca631b1820d"
+  },
+  "mpi_ranks": 2,
+  "steps": 5,
+  "solver": {
+    "package": "PanguLU 26.48 CUDA 13",
+    "reordering": "L0",
+    "reuse_level": "L2",
+    "omp_threads_per_rank": 8
+  },
+  "blocks": [
+    {
+      "n": 123193,
+      "nnz": 30855643
+    },
+    {
+      "n": 246386,
+      "nnz": 123422572
+    }
+  ],
+  "gmres_iterations": [
+    2,
+    3,
+    3,
+    3,
+    3
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 0
+  }
+}

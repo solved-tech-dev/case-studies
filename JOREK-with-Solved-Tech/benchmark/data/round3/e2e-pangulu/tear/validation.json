@@ -1,0 +1,27 @@
+{
+  "case": "tear",
+  "steps": 5,
+  "gmres_iterations": [
+    2,
+    3,
+    3,
+    3,
+    3
+  ],
+  "reference_iterations": [
+    2,
+    3,
+    3,
+    3,
+    3
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 0
+  },
+  "config": [
+    "L0",
+    "L2"
+  ],
+  "status": "ok"
+}

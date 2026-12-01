@@ -1,0 +1,1449 @@
+ *************************************************
+*                 JOREK                *
+ *                https://www.jorek.eu/          *
+ *************************************************
+  MPI processes       :           16
+  OpenMP threads      :            4
+  GIT revision        : 
+  GIT revision label  : 
+  GIT revision time   : 
+  compile_user        : USER
+  compile_machine     : intel9462
+  compile_dir         : /mnt/local/USER/jorek-bench-build-cpu-374980/src-aug_spi-export
+  compile_command     : mpif90
+  compile_flags       : -cpp -fopenmp  -Wall -Wextra -Wno-unused-variable -fallow-argument-mismatch -fdefault-real-8 -fdefault-double-8 -O2 -march=native -Wintrinsics-std -Wcharacter-truncation -Wsurprising -Wno-tabs -ffree-line-length-none -J.mod
+  compile_includes    : -I.mod -I/opt/spack/opt/spack/linux-skylake/fftw-3.3.10-e3n7m3xqxblflxkqdii5lr6l4pgjz2ti/include -I/home/USER/projects/jorek9462/deps/mumps/include  -I/home/USER/projects/jorek9462/deps/hdf5/include -Itools  -Imodels
+  compile_defines     : -DJOREK_MODEL=600 -DUSE_MPI -DUSE_DOMM               -DWITH_Vpar -DWITH_TiTe -DWITH_Neutrals -DWITH_Rho -DMODEL_FAMILY -DUSE_FFTW -Dpastix_fortran=fake_pastix_fortran -DUSE_MUMPS -DUSE_HDF5 -DUSE_GMRES
+  compile_libs        : -Wl,-rpath,/opt/spack/opt/spack/linux-skylake/fftw-3.3.10-e3n7m3xqxblflxkqdii5lr6l4pgjz2ti/lib -Wl,-rpath,/home/USER/projects/jorek9462/deps/hdf5/lib -Wl,-rpath,/opt/intel/oneapi/mkl/2025.3/lib -L/opt/intel/oneapi/mkl/2025.3/lib -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl   -L/opt/spack/opt/spack/linux-skylake/fftw-3.3.10-e3n7m3xqxblflxkqdii5lr6l4pgjz2ti/lib -lfftw3 -L/home/USER/projects/jorek9462/deps/mumps/lib -ldmumps -lmumps_common -L/home/USER/projects/jorek9462/deps/mumps/lib -lpord -L/opt/spack/opt/spack/linux-skylake/metis-5.1.0-rarmmqqgjfeo5mdkc6afbnsadgffqjwv/lib -lmetis -Wl,-rpath,/opt/spack/opt/spack/linux-skylake/metis-5.1.0-rarmmqqgjfeo5mdkc6afbnsadgffqjwv/lib -L/opt/intel/oneapi/mkl/2025.3/lib -lmkl_scalapack_lp64 -lmkl_blacs_intelmpi_lp64  -L/opt/intel/oneapi/mkl/2025.3/lib -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl   -fopenmp -L/opt/spack/opt/spack/linux-skylake/fftw-3.3.10-e3n7m3xqxblflxkqdii5lr6l4pgjz2ti/lib -lfftw3 -L/home/USER/projects/jorek9462/deps/hdf5/lib -lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -lz -ldl -lstdc++
+  compile_modules     : 
+  #MPI id, ProcessorName     0: intel9462                                                                                                                      
+  #MPI id, ProcessorName     1: intel9462                                                                                                                      
+  #MPI id, ProcessorName     2: intel9462                                                                                                                      
+  #MPI id, ProcessorName     3: intel9462                                                                                                                      
+  #MPI id, ProcessorName     4: intel9462                                                                                                                      
+  #MPI id, ProcessorName     6: intel9462                                                                                                                      
+  #MPI id, ProcessorName     7: intel9462                                                                                                                      
+  #MPI id, ProcessorName     8: intel9462                                                                                                                      
+  #MPI id, ProcessorName     9: intel9462                                                                                                                      
+  #MPI id, ProcessorName    10: intel9462                                                                                                                      
+  #MPI id, ProcessorName    11: intel9462                                                                                                                      
+  #MPI id, ProcessorName    12: intel9462                                                                                                                      
+  #MPI id, ProcessorName    14: intel9462                                                                                                                      
+  #MPI id, ProcessorName    15: intel9462                                                                                                                      
+  #MPI id, ProcessorName     5: intel9462                                                                                                                      
+  #MPI id, ProcessorName    13: intel9462                                                                                                                      
+ WARNING: Numerical rho input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical Te input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical Ti input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical ffprime input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical d_perp input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical zk_e_perp input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING: Numerical zk_i_perp input has a very large number of points
+   This might slow down your simulation
+   Typically recommended number of points ~200
+ WARNING! ns_deltaphi too small for the n_tor, BEWARE!
+ >> Initialising SPI( 1) from input parameters
+ Characteristic shard size (m):   6.2035049089940032E-004
+ Rotational transform:    0.0000000000000000        1.5707963267948966     
+ *** SHATTERED PELLET PARAMETERS :    1  2.16E+00  9.42E-02 -2.80E+02  1.55E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    2  2.16E+00  9.35E-02 -2.30E+02  5.71E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    3  2.16E+00  9.31E-02 -2.66E+02  1.58E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    4  2.16E+00  9.08E-02 -2.80E+02 -2.79E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    5  2.16E+00  9.29E-02 -2.59E+02 -1.39E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    6  2.16E+00  9.30E-02 -2.82E+02  4.56E-01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    7  2.16E+00  9.36E-02 -2.56E+02  7.76E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    8  2.16E+00  8.96E-02 -2.86E+02 -4.23E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    9  2.16E+00  9.59E-02 -2.64E+02  3.67E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :   10  2.16E+00  9.24E-02 -2.84E+02 -7.74E+00  6.20E-04
+ *************************************
+ *        Broadcast_phys             *
+ packing pellets:            0
+   Buffer usage: 1690804 of 2500000
+ unpacking pellets:            6           0
+ unpacking pellets:            7           0
+ unpacking pellets:            2           0
+ unpacking pellets:            8           0
+ unpacking pellets:            9           0
+ unpacking pellets:           10           0
+ unpacking pellets:           11           0
+ unpacking pellets:           12           0
+ unpacking pellets:           13           0
+ unpacking pellets:           14           0
+ unpacking pellets:           15           0
+ *************************************
+ unpacking pellets:            1           0
+ unpacking pellets:            3           0
+ unpacking pellets:            4           0
+ unpacking pellets:            5           0
+*********************************
+* Importing OpenAdas data       *
+* open files ending in: 89_ar  *
+* present in directory ./
+*********************************
+Reading data from ./acd89_ar.dat succeeded
+Reading data from ./scd89_ar.dat Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ succeeded
+Reading data from ./ccd89_ar.dat Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ Warning: CCD not implemented correctly yet
+ succeeded
+Reading data from ./plt89_ar.dat succeeded
+Reading data from ./prb89_ar.dat Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ succeeded
+Reading data from ./prc89_ar.dat Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ Warning: PRC not implemented correctly yet
+ succeeded
+ Done reading adas data for atomic number          18
+ Cannot find ionisation data file ./ion_ar.dat not loading ionisation energies
+ Warning: PRC not implemented correctly yet
+
+ *******************************************************************************
+ * Preprocessor Options                                                        *
+ *******************************************************************************
+  USE_MUMPS           :  on
+  USE_FFTW            :  on
+  USE_PASTIX          :  off
+  USE_WSMP            :  off
+  USE_HIPS            :  off
+  USE_BLOCK           :  off
+  USE_HDF5            :  on
+  MEMTRACE            :  off
+  JECCD               :  off
+  COMPARE_ELEMENT_MATRIX :  off
+  CONSTRUCT_MATRIX_OMP_ATOMIC :  off
+  PRINT_ELM_RHS :  off
+  DIRECT_CONSTRUCTION :  off
+  USE_COMPLEX_PRECOND          :  off
+  GAUSS_ORDER :  Preprocessor flag not set. Thus, n_gauss=           4
+  USE_BICGSTAB :  off
+  USE_CATALYST :  off
+  USE_DOMM            :  on  (Dommaschk-only vacuum field, no FE correction)
+
+ *******************************************************************************
+ * Hard-Coded Parameters:                                                      *
+ *******************************************************************************
+ jorek_model    =           600
+ n_var          =             9
+ variable_names = Psi u zj omega rho T_i v_par T_e rho_n
+ n_dim          =             2
+ n_order        =             3
+ n_tor          =             3
+ n_coord_tor    =             1
+ l_pol_domm     =             0
+ n_period       =             1
+ n_coord_period =             1
+ n_plane        =             4
+ n_vertex_max   =             4
+ n_nodes_max    =         60001
+ n_elements_max =         60001
+ n_boundary_max =          1001
+ n_pieces_max   =          6001
+ n_degrees      =             4
+ nref_max       =            10
+ n_ref_list     =            10
+
+ *******************************************************************************
+ * NAMELIST INPUT PARAMETERS                                                   *
+ *******************************************************************************
+ time_evol_scheme       = "Gears"
+ n_tor_fft_thresh       =            2
+   => fft version of element_matrix is used
+ tstep                  =   1.0000E+00
+ nstep                  =            1
+ tstep_n                =   1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00  1.0000E+00
+ nstep_n                =            1           0           0           0           0           0           0           0           0           0
+ eta_T_dependent        =            T
+ eta_coul_log_dep       =            F
+ eta                    =   2.6000E-07
+ eta_ohmic              =   2.6000E-08
+ eta_Spitzer (not input parameter; printed for reference in JOREK units) =   2.6838E-09
+ lnA   (not input parameter; initial Coulomb logarithm at plasma center) =   1.6301E+01
+ T_max_eta              =   1.0000E+99
+ T_max_eta_ohm          =   1.0000E+99
+ T_max_visco            =   1.0000E+99
+ visco_T_dependent      =            T
+ visco_old_setup        =            T
+ visco                  =   1.0000E-05
+ visco_heating          =   0.0000E+00
+ visco_par              =   1.0000E-04
+ visco_par_par          =   0.0000E+00
+ visco_par_heating      =   0.0000E+00
+ restart                =            T
+ rst_format             =            0
+ rst_hdf5               =            1
+ rst_hdf5_version       =            2
+ regrid                 =            F
+ write_ps               =            T
+ n_R                    =            0
+ n_Z                    =            0
+ n_radial               =           94
+ n_pol                  =          169
+ psi_axis_init          =  -2.0000E-01
+ xr_r                   =   9.9900E+02  9.9900E+02
+ sig_r                  =   9.9900E+02  9.9900E+02
+ xr_tht                 =   9.9900E+02  9.9900E+02
+ sig_tht                =   9.9900E+02  9.9900E+02
+ xr_z                   =   9.9900E+02  9.9900E+02
+ sig_z                  =   9.9900E+02  9.9900E+02
+ bgf_r                  =   7.0000E-01
+ bgf_z                  =   7.0000E-01
+ bgf_rpolar             =   6.0000E-01
+ bgf_tht                =   6.0000E-01
+ n_tht                  =           61
+ n_tht_equidistant      =            F
+ n_flux                 =           38
+ xpoint                 =            T
+ Z_xpoint_limit         =  -4.0000E-01  4.0000E-01
+ xpoint_search_tries    =          500
+ m_pol_bc               =            1
+ i_plane_rtree          =            1
+ xcase                  =            1
+ n_open                 =            3
+ n_private              =            3
+ n_leg                  =            6
+ n_leg_out              =            0
+ n_ext                  =            0
+ n_outer                =            0
+ n_inner                =            0
+ force_horizontal_xline =            F
+ n_up_priv              =            0
+ n_up_leg               =            0
+ n_up_leg_out           =            0
+ xr_closed              =   1.0000E+00  9.9990E+03  9.9990E+03
+ SIG_closed             =   3.5000E-01  9.9990E+03  1.0000E-01
+ SIG_open               =   7.0000E-01
+ SIG_private            =   3.5000E-01
+ SIG_theta              =   3.0000E-02
+ SIG_theta_up           =   9.9900E+02
+ SIG_leg_0              =   3.3000E-01
+ SIG_leg_1              =   3.3000E-01
+ SIG_outer              =   1.0000E-01
+ SIG_inner              =   1.0000E-01
+ SIG_up_leg_0           =   5.0000E-02
+ SIG_up_leg_1           =   2.0000E-01
+ SIG_up_priv            =   1.0000E-01
+ dPSI_open              =   3.5000E-02
+ dPSI_private           =   1.8000E-02
+ dPSI_outer             =   1.1000E-01
+ dPSI_inner             =   1.1000E-01
+ dPSI_up_priv           =   3.0000E-02
+ first_target_point     =            0
+ last_target_point      =            0
+ forceSDN               =            F
+ SDN_threshold          =   1.0000E-04
+ surface_cross_tol      =   1.0050E+00
+ nout                   =            1
+ nout_projection        =           -1
+ nout_particles         =      9999999
+ xr1                    =   9.9990E+03
+ sig1                   =   9.9990E+03
+ xr2                    =   9.9999E+04
+ sig2                   =   9.9999E+04
+ R_begin                =  -1.0000E-01
+ R_end                  =   1.0000E-01
+ Z_begin                =  -1.0000E-01
+ Z_end                  =   1.0000E-01
+ rect_grid_vac_psi      =   0.0000E+00
+ R_geo                  =   1.6491E+00
+ Z_geo                  =  -1.5041E-02
+ amin                   =   1.0000E+00
+ mf                     =           -1
+ F0                     =   3.5400E+00
+ zjz_0                  =   1.1730E-01
+ zjz_1                  =   0.0000E+00
+ zj_coef                =  -1.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ phi_0                  =   0.0000E+00
+ phi_1                  =   0.0000E+00
+ phi_coef               =   0.0000E+00  0.0000E+00  0.0000E+00  1.0000E+00  0.0000E+00
+ ffprime_file           = "ffp.dat"
+ rho_file               = "rho.dat"
+ rho_0                  =   1.0000E+00
+ rho_1                  =   1.0000E-02
+ rhon_0                 =   0.0000E+00
+ rhon_1                 =   0.0000E+00
+ rhon_coef              =   0.0000E+00  0.0000E+00  0.0000E+00  1.0000E-02  0.0000E+00
+ V_0                    =   0.0000E+00
+ V_1                    =   0.0000E+00
+ V_coeff                =   0.0000E+00  0.0000E+00  0.0000E+00  1.0000E-01  1.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ extended_boundary      =            F
+ j_cutoff_rcoord        =   9.9000E+01
+ j_cutoff_sig           =   2.5000E-02
+ bloating_factor        =   1.0000E+00
+ Te_file                 = "t.dat"
+ Te_0                    =   7.2406E-03
+ Te_1                    =   1.6252E-04
+ Ti_file                 = "t.dat"
+ Ti_0                    =   7.2406E-03
+ Ti_1                    =   1.6252E-04
+ ZK_e_perp_file         = "zkperp.dat"
+ ZK_i_perp_file         = "zkperp.dat"
+ ZK_i_perp_pri           =   0.0000E+00  0.0000E+00
+ ZK_i_perp_pri_z0        =   9.9000E+01  9.9000E+01
+ ZK_i_perp_pri_width     =   1.0000E-01  1.0000E-01
+ ZK_e_perp_pri           =   0.0000E+00  0.0000E+00
+ ZK_e_perp_pri_z0        =   9.9000E+01  9.9000E+01
+ ZK_e_perp_pri_width     =   1.0000E-01  1.0000E-01
+ heatsource_e            =   5.0000E-07
+ heatsource_e_psin       =   2.0000E-01
+ heatsource_e_sig        =   1.0000E-01
+ heatsource_gauss_e      =   5.0000E-07  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ heatsource_gauss_e_psin =   0.0000E+00  9.0000E-01  9.0000E-01  9.0000E-01  9.0000E-01
+ heatsource_gauss_e_sig  =   1.4000E-02  1.0000E-01  1.0000E-01  1.0000E-01  1.0000E-01
+ heatsource_i            =   5.0000E-07
+ heatsource_i_psin       =   2.0000E-01
+ heatsource_i_sig        =   1.0000E-01
+ heatsource_gauss_i      =   5.0000E-07  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ heatsource_gauss_i_psin =   0.0000E+00  9.0000E-01  9.0000E-01  9.0000E-01  9.0000E-01
+ heatsource_gauss_i_sig  =   1.4000E-02  1.0000E-01  1.0000E-01  1.0000E-01  1.0000E-01
+ ZK_e_par                =   4.8000E+04
+ ZK_i_par                =   4.8000E+04
+ ZK_par_max             =   1.0000E+20
+ ZK_e_par_SpitzerHaerm (not input parameter; printed for reference in JOREK units) =   1.4787E+04
+ ZK_i_par_SpitzerHaerm (not input parameter; printed for reference in JOREK units) =   4.2311E+02
+ ZKpar_T_dependent      =            T
+ thermalization          =            T
+ D_par                  =   1.0000E-05
+ D_perp_file            = "dperp.dat"
+ D_perp_pri               =   0.0000E+00  0.0000E+00
+ D_perp_pri_z0            =   9.9000E+01  9.9000E+01
+ D_perp_pri_width         =   1.0000E-01  1.0000E-01
+ V_pinch_gauss          =   0.0000E+00
+ V_pinch_psin           =   0.0000E+00
+ V_pinch_sig            =   1.0000E+00
+ particlesource         =   1.0000E-05
+ particlesource_psin    =   1.0000E+02
+ particlesource_sig     =   1.0000E-01
+ edgeparticlesource     =   3.0000E-06
+ edgeparticlesource_psin =   1.0050E+00
+ edgeparticlesource_sig =   2.0000E-02
+ privparticlesource     =   0.0000E+00  0.0000E+00
+ privparticlesource_z0  =   9.9000E+01  9.9000E+01
+ privparticlesource_width =   1.0000E-02  1.0000E-02
+ particlesource_gauss   =   7.5000E-05  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ particlesource_gauss_psin =   0.0000E+00  9.0000E-01  9.0000E-01  9.0000E-01  9.0000E-01
+ particlesource_gauss_sig  =   2.3000E-02  1.0000E-01  1.0000E-01  1.0000E-01  1.0000E-01
+ gamma                  =   1.6667E+00
+ tauIC                  =   0.0000E+00
+ tauIC_nominal (not input parameter; printed for reference in JOREK units) =   1.0065E-02
+ Wdia                   =            F
+ eta_num                =   3.0000E-10
+ eta_num_T_dependent    =            F
+ eta_num_psin_dependent =            F
+ eta_num_prof           =   8.0000E-01  3.0000E-02  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ visco_num              =   1.0000E-10
+ visco_num_T_dependent  =            F
+ visco_par_num          =   1.0000E-10
+ D_perp_num             =   1.0000E-11
+ D_perp_num_tanh        =   0.0000E+00
+ D_perp_num_tanh_psin   =   3.0000E-01
+ D_perp_num_tanh_sig    =   1.0000E-01
+ Dn_perp_num            =   0.0000E+00
+ use_sc                 =            F
+ visco_sc_num           =   0.0000E+00
+ D_perp_sc_num          =   0.0000E+00
+ D_par_sc_num           =   0.0000E+00
+ ZK_perp_sc_num         =   0.0000E+00
+ ZK_par_sc_num          =   0.0000E+00
+ ZK_i_perp_sc_num       =   0.0000E+00
+ ZK_i_par_sc_num        =   0.0000E+00
+ ZK_e_perp_sc_num       =   0.0000E+00
+ ZK_e_par_sc_num        =   0.0000E+00
+ visco_par_sc_num       =   0.0000E+00
+ Dn_pol_sc_num          =   0.0000E+00
+ Dn_p_sc_num            =   0.0000E+00
+ D_perp_imp_sc_num      =   0.0000E+00
+ D_par_imp_sc_num       =   0.0000E+00
+ use_vms                 =            F
+ constant_imp_source    =   0.0000E+00
+ add_sources_in_sc      =            F
+ ZK_i_perp_num          =   0.0000E+00
+ ZK_i_perp_num_tanh      =   0.0000E+00
+ ZK_i_perp_num_tanh_psin =   3.0000E-01
+ ZK_i_perp_num_tanh_sig  =   1.0000E-01
+ ZK_e_perp_num          =   0.0000E+00
+ ZK_e_perp_num_tanh      =   0.0000E+00
+ ZK_e_perp_num_tanh_psin =   3.0000E-01
+ ZK_e_perp_num_tanh_sig  =   1.0000E-01
+ tgnum                  =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ tgnum_psi              =   2.0000E-01
+ tgnum_u                =   2.0000E-01
+ tgnum_zj               =   2.0000E-01
+ tgnum_w                =   2.0000E-01
+ tgnum_rho              =   2.0000E-01
+ tgnum_Ti               =   2.0000E-01
+ tgnum_Te               =   2.0000E-01
+ tgnum_vpar             =   2.0000E-01
+ tgnum_rhon             =   2.0000E-01
+ tgnum_rhoimp           =   0.0000E+00
+ tgnum_nre              =   0.0000E+00
+ tgnum_AR               =   0.0000E+00
+ tgnum_AZ               =   0.0000E+00
+ tgnum_A3               =   0.0000E+00
+ keep_current_prof      =            F
+ init_current_prof      =            F
+ current_prof_initialized =            F
+ linear_run             =            F
+ D_prof_neg             =   1.0000E-05
+ D_prof_neg_thresh      =   0.0000E+00
+ D_prof_imp_neg_thresh  =   0.0000E+00
+ D_prof_tot_neg_thresh  =   0.0000E+00
+ ZK_e_prof_neg            =   1.0000E-05
+ ZK_e_par_neg             =   1.0000E-03
+ ZK_e_prof_neg_thresh     =   0.0000E+00
+ ZK_e_par_neg_thresh      =   0.0000E+00
+ ZK_i_prof_neg            =   1.0000E-05
+ ZK_i_par_neg             =   1.0000E-03
+ ZK_i_prof_neg_thresh     =   0.0000E+00
+ ZK_i_par_neg_thresh      =   0.0000E+00
+ use_zkperp_times_density =            F
+ zkperp_density_floor     =   1.0000E-02
+ D_imp_extra_R          =   0.0000E+00
+ D_imp_extra_Z          =   0.0000E+00
+ D_imp_extra_p          =   0.0000E+00
+ D_imp_extra_neg        =   1.0000E-06
+ D_imp_extra_neg_thresh =  -1.0000E+03
+ T_min                  =   1.0000E-20
+ T_min_neg              =  -1.0000E+12
+ T_min_ZKpar            =   1.0000E-20
+ Ti_min_ZKpar           =   1.0000E-20
+ Te_min_ZKpar           =   1.0000E-20
+ ne_SI_min              =   1.0000E+18
+ Te_eV_min              =   5.0000E+00
+ implicit_heat_source   =   0.0000E+00
+ rn0_min                =   1.0000E-08
+ rho_min                =   1.0000E-20
+ rho_min_neg            =  -1.0000E+12
+ use_pellet             =            F
+ corr_neg_temp_coef     =   5.0000E-01  5.0000E-01
+ corr_neg_dens_coef     =   5.0000E-01  5.0000E-01
+ tokamak_device         = "none"
+ ellip                  =   1.0000E+00
+ tria_u                 =   0.0000E+00
+ tria_l                 =   0.0000E+00
+ quad_u                 =   0.0000E+00
+ quad_l                 =   0.0000E+00
+ xampl                  =   0.0000E+00
+ xwidth                 =   0.0000E+00
+ xsig                   =   1.0000E+00
+ xtheta                 =   0.0000E+00
+ xshift                 =   0.0000E+00
+ xleft                  =   0.0000E+00
+ R_Z_psi_bnd_file       = "none"
+ wall_file              = "wall.txt"
+ n_boundary             =          200
+ r_boundary             =   2.3267E+00  2.3265E+00  2.3258E+00  2.3247E+00     ...      2.3207E+00  2.3240E+00  2.3260E+00  2.3267E+00
+ z_boundary             =   0.0000E+00  3.7572E-02  7.5112E-02  1.1258E-01     ...     -1.1258E-01 -7.5112E-02 -3.7572E-02  0.0000E+00
+ psi_boundary           =   1.7705E-01  1.7389E-01  1.7109E-01  1.6868E-01     ...      1.8569E-01  1.8313E-01  1.8025E-01  1.7705E-01
+ n_limiter              =            0
+ freeboundary           =            F
+ amix                   =   0.0000E+00
+ equil_accuracy         =   1.0000E-06
+ axis_srch_radius       =   9.9000E+01
+ delta_psi_GS           =   1.0000E+04
+ newton_GS_fixbnd       =            F
+ newton_GS_freebnd      =            T
+ Q_bar                  =   0.0000E+00
+ sigma                  =   0.0000E+00
+ density_reflection     =   0.0000E+00
+ central_density        =   2.0423E-01
+ central_mass           =   2.0146E+00
+ gamma_sheath_e         =   3.0000E+00
+ gamma_sheath_i         =  -1.1100E-01
+ gamma_e_stangeby       =   5.5000E+00
+ gamma_i_stangeby       =   2.5002E+00
+ vpar_smoothing         =            F
+ min_sheath_angle       =   1.0000E+00
+ bc_natural_open        =            T
+ produce_live_data      =            T
+ export_for_nemec       =            F
+ keep_n0_const          =            F
+ gmres                  =            T
+ gmres_max_iter         =          200
+ gmres tolerance        =   1.0000E-07
+ iter_precon            =           35
+ max_steps_noUpdate     =     10000000
+ gmres_m                =           20
+ gmres_4                =   1.0000E+03
+ centralize_harm_mat    =            T
+ use_mumps              =            T
+ use_wsmp               =            F
+ use_pastix             =            F
+ use_strumpack          =            F
+ use_mumps_eq           =            T
+ use_pastix_eq          =            F
+ use_strumpack_eq       =            F
+ use_mumps_prj          =            T
+ use_pastix_prj         =            F
+ use_strumpack_prj      =            F
+ pastix_pivot           =   0.0000E+00
+ pastix_maxthrd         =         1024
+ refinement             =            F
+ force_central_node     =            T
+ grid_to_wall           =            F
+ adaptive_time          =            F
+ equil                  =            T
+ bench_without_plot     =            F
+ mach_one_bnd_integral  =            F
+ deuterium_adas         =            F
+ old_deuterium_atomic   =            F
+ deuterium_adas_1e20    =            F
+ no_mach1_bc            =            F
+ use_newton             =            F
+ maxNewton              =           20
+ gamma_Newton           =   5.0000E-01
+ alpha_Newton           =   2.0000E+00
+ strumpack_matching     =            F
+ fix_axis_nodes         =            F
+ treat_axis             =            F
+ mumps_ordering         =            7
+ use_BLR_compression    =            F
+ n_pfc                  =            0
+ n_jropes               =            0
+ RMP_on                 =            F
+ output_bnd_elements    =            F
+ bootstrap              =            T
+ bootstrap_psin_cutoff  =   1.0000E+01
+ NEO                    =            F
+ ns_amplitude         =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ ns_R                 =   2.1600E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00  3.2000E+00
+ ns_Z                 =   9.3000E-02  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00  1.5000E+00
+ ns_phi               =   3.1416E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00  1.5700E+00
+ ns_radius            =   8.0000E-02
+ ns_radius_min        =   8.0000E-02
+ ns_deltaphi          =   6.0000E-01
+ ns_delta_minor_rad   =   0.0000E+00
+ ns_tor_norm          =   1.0635E+00
+ ksi_ion              =   1.8400E-24
+ JET_MGI              =            F
+ ASDEX_MGI            =            F
+ A_Dmv                =   1.7700E-02
+ K_Dmv                =   4.0000E-02
+ V_Dmv                =   9.7500E-04
+ L_tube               =   0.0000E+00
+ t_ns                 =   4.0000E+02  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03  2.0000E+03
+ delta_n_convection   =   0.0000E+00
+ nimp_bg              =   2.6000E+17  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ n_adas               =            1
+ imp_type( 1)     = "Ar"
+ index_main_imp       =            0
+ neutral_line_source  =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ neutral_line_R_start =   1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20
+ neutral_line_Z_start =   1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20  1.0000E+20
+ neutral_line_R_end   =   2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20
+ neutral_line_Z_end   =   2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20  2.0000E+20
+ neutral_reflection   =   1.0000E+00
+ imp_reflection       =   0.0000E+00
+ output_prad_phi      =            F
+ adas_dir             = "./"
+ use_imp_adas         =            T
+ drift_distance       =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ energy_teleported    =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ using_spi            =            T
+ spi_tor_rot          =            F
+ spi_num_vol          =            T
+ adas_dir             = "./"
+ n_spi                =           10           0           0           0           0           0           0           0           0           0
+ n_spi_tot            =           10
+ n_inj                =            1
+ spi_plume_file( 1)     = "none"
+ spi_plume_hdf5       =            F
+ spi_abl_mag_reduction =            F
+ spi_rnd_seed         =            0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0           0
+ spi_abl_model        =            1          -1          -1          -1          -1          -1          -1          -1          -1          -1
+ spi_shard_file( 1)     = "none"
+ spi_Vel_Rref         =  -2.5000E+02  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ spi_Vel_Zref         =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ spi_Vel_RxZref       =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ spi_quantity         =   6.0000E+20  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ spi_quantity_bg      =   6.0000E+20  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ pellet_density       =   6.0000E+08
+ pellet_density_bg    =   6.0000E+08
+ spi_angle            =   3.4900E-01
+ spi_L_inj            =   2.0000E-02  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01  2.5000E-01
+ spi_L_inj_diff       =   0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ tor_frequency        =   0.0000E+00
+ spi_Vel_diff         =   8.0000E+01  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+ loop_voltage           =   0.0000E+00
+ n_aux_var              =            0
+ restart_particles      =            F
+ nstep_particles        =            0
+ nsubstep_particles     =            1
+ tstep_particles        =   1.0000E-09
+ filter_perp,           =   0.0000E+00
+ filter_hyper,          =   1.0000E-10
+ filter_par,            =   0.0000E+00
+ filter_perp_n0,        =   0.0000E+00
+ filter_hyper_n0,       =   1.0000E-10
+ filter_par_n0,         =   0.0000E+00
+ apply_dirichlet_proj,  =            F
+ init_particles_only,   =            F
+ find_RZ_nearby_iter,   =           16
+ find_RZ_nearby_tol,    =   1.0000E-22
+ part_kill_ratio          =   1.0000E-03
+ n_fluid_groups           =            0
+ use_manual_random_seed,  =            F
+ use_fixed_rng_value,     =            F
+
+ *******************************************************************************
+ * NORMALIZATION FACTORS                                                       *
+ *******************************************************************************
+ sqrt(mu0*rho0)       =   2.9300E-07
+ sqrt(mu0/rho0)       =   4.2888E+00
+
+ WARNING: The viscosity visco_par and the viscosity used for viscous heating
+   visco_par_heating are not the same. No problem if you know what you`re doing,
+   but with this setup you are not conserving energy.   
+ WARNING: The viscosity visco and the viscosity used for viscous heating 
+   visco_heating are not the same. No problem if you know what you`re doing,
+   but with this setup you are not conserving energy.   
+ WARNING: The resistivity eta and the resistivity used for Ohmic heating 
+   eta_ohm are not the same. No problem if you know what you are doing,  
+   but with this setup you are not conserving energy.   
+ WARNING: You did not specify T_min_neg and/or rho_min_neg for the correction
+   of negative temperatures and densities. The lower values of the equilibrium
+   profiles (T_1 and/or rho_1) will be used instead.
+   For instance, try in your input file: rho_min_neg = 1.d-3
+   and T_min_neg = 4.02d-4 !=2.01d-5*central_density*Tmin_ev
+   (with central_density = 1 and Tmin_eV= 20 eV)
+ WARNING: You are not using USE_BLOCK=1 which might be inefficient.
+   Consider setting USE_BLOCK=1 in your Makefile.inc
+  Restart from HDF5 file jorek_restart.h5
+ Importing HDF5 restart file "jorek_restart.h5".
+ Restart file has rst_hdf5_version=           2
+  OLD format (0) : 
+ previous modenumbers :    0   1   1
+ new mode numbers     :    0   1   1
+ *** SHATTERED PELLET PARAMETERS :     1  2.16E+00  9.42E-02  3.14E+00 -2.80E+02  1.55E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     2  2.16E+00  9.35E-02  3.14E+00 -2.30E+02  5.71E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     3  2.16E+00  9.31E-02  3.14E+00 -2.66E+02  1.58E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     4  2.16E+00  9.08E-02  3.14E+00 -2.80E+02 -2.79E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     5  2.16E+00  9.29E-02  3.14E+00 -2.59E+02 -1.39E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     6  2.16E+00  9.30E-02  3.14E+00 -2.82E+02  4.56E-01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     7  2.16E+00  9.36E-02  3.14E+00 -2.56E+02  7.76E+00  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     8  2.16E+00  8.96E-02  3.14E+00 -2.86E+02 -4.23E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :     9  2.16E+00  9.59E-02  3.14E+00 -2.64E+02  3.67E+01  6.20E-04
+ *** SHATTERED PELLET PARAMETERS :    10  2.16E+00  9.24E-02  3.14E+00 -2.84E+02 -7.74E+00  6.20E-04
+ ************* restart ******************
+ *  restart time :      0      0.000000 *
+ ****************************************
+ Initializing 2D RTree (Axisymmetric)...
+  restart complete 
+
+   -----------------------------------------------------------------------------
+   BOUNDARY INFORMATION:
+   -----------------------------------------------------------------------------
+     n_bnd_elements=        92
+     n_bnd_nodes   =        96
+   -----------------------------------------------------------------------------
+
+  
+  The equilibrium state has been updated 
+ *************************************
+ *        Broadcast_phys             *
+ packing pellets:            0
+   Buffer usage: 1690804 of 2500000
+ *************************************
+ Initializing 2D RTree (Axisymmetric)...
+ unpacking pellets:            1           0
+ unpacking pellets:            2           0
+ unpacking pellets:            3           0
+ unpacking pellets:            4           0
+ unpacking pellets:            5           0
+ unpacking pellets:            6           0
+ unpacking pellets:            7           0
+ unpacking pellets:            8           0
+ unpacking pellets:            9           0
+ unpacking pellets:           10           0
+ unpacking pellets:           11           0
+ unpacking pellets:           12           0
+ unpacking pellets:           13           0
+ unpacking pellets:           14           0
+ unpacking pellets:           15           0
+
+ Number of grid nodes    / Max:         2539        2539
+ Number of grid elements / Max:         2460       60001
+
+ R range of grid nodes:    1.0498786554368684        2.1664439637246193     
+ Z range of grid nodes:   -1.2361503725902123       0.98248134202639559     
+ Number of nodes per boundary type:
+ type           0 :         2447  nodes
+ type           1 :           10  nodes
+ type           2 :           78  nodes
+ type           3 :            4  nodes
+
+   -----------------------------------------------------------------------------
+   BOUNDARY INFORMATION:
+   -----------------------------------------------------------------------------
+     n_bnd_elements=        92
+     n_bnd_nodes   =        96
+   -----------------------------------------------------------------------------
+
+ n elements:        2460
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ n elements:           0
+ Initializing 2D RTree (Axisymmetric)...
+ *************************************
+ *        Broadcast_phys             *
+ packing pellets:            0
+   Buffer usage: 1690804 of 2500000
+ *************************************
+ unpacking pellets:            1           0
+ unpacking pellets:            2           0
+ unpacking pellets:            3           0
+ unpacking pellets:            4           0
+ unpacking pellets:            5           0
+ unpacking pellets:            6           0
+ unpacking pellets:            7           0
+ unpacking pellets:            8           0
+ unpacking pellets:            9           0
+ unpacking pellets:           10           0
+ unpacking pellets:           11           0
+ unpacking pellets:           12           0
+ unpacking pellets:           13           0
+ unpacking pellets:           14           0
+ unpacking pellets:           15           0
+
+ ==============================================================
+ Plasma_type        = X-Point Plasma
+ Xpoint_type        = Lower X-Point
+ Psi_axis           = Minimum
+ Psi_bnd            =  -0.08047
+ --- Magnetic Axis --------------------------------------------
+ R_axis             =   1.64610
+ Z_axis             =   0.06547
+ Psi_axis           =  -0.32599
+ i_elm_axis         =        31
+ s_axis             =   0.00291
+ t_axis             =   0.51504
+ ifail_axis         =         0
+ --- Limiter Point --------------------------------------------
+ R_lim              =   1.35916
+ Z_lim              =   0.88260
+ Psi_lim            =  -0.06296
+ i_elm_lim          =      2374
+ s_lim              =   1.00000
+ t_lim              =   1.00000
+ ifail_lim          =         0
+ --- Lower X-Point --------------------------------------------
+ R_xpoint1          =   1.45120
+ Z_xpoint1          =  -0.97132
+ Psi_xpoint1        =  -0.08047
+ i_elm_xpoint1      =      2425
+ s_xpoint1          =   0.99685
+ t_xpoint1          =   0.99714
+ ifail_xpoint       =         0
+ --- Boundary point (point defining LCFS) -------------------------
+ R_bnd              =   1.45120
+ Z_bnd              =  -0.97132
+ Psi_bnd            =  -0.08047
+ i_elm_bnd          =      2425
+ s_bnd              =   0.99685
+ t_bnd              =   0.99714
+ ifail_bnd          =         0
+ --- Strike Point  1 ------------------------------------------
+ R_strike001        =   1.16019
+ Z_strike001        =  -1.17210
+ i_bndelm_strike001 =        69
+ s_strike001        = -99.00000
+ --- Strike Point  2 ------------------------------------------
+ R_strike002        =   1.62910
+ Z_strike002        =  -1.21188
+ i_bndelm_strike002 =        84
+ s_strike002        = -99.00000
+ --- Midplane Points ------------------------------------------
+ R_midpl1           =   1.05044
+ R_midpl2           =   2.16470
+ --- LCFS shape parameters (as in PPCF 55 (2013) 095009) ------
+ R_geo              =   1.61357
+ Z_geo              =  -0.03580
+ a_min              =   0.52912
+ epsilon            =   0.32792
+ kappa              =   1.75375
+ delta_U            =   0.04168
+ delta_L            =   0.30200
+ LCFS_is_lost       =       F
+ ==============================================================
+
+ ************************************
+ * distributing nodes global matrix *
+ ************************************
+ **********************************
+ * global_matrix_structure        *
+ **********************************
+     8 size matrices : nz =             16533720
+     9 size matrices : nz =             16559964
+    11 size matrices : nz =             16559964
+    10 size matrices : nz =             16533720
+     2 size matrices : nz =             16533720
+    12 size matrices : nz =             16559964
+    13 size matrices : nz =             16584021
+     6 size matrices : nz =             16559964
+     7 size matrices : nz =             16559964
+    14 size matrices : nz =             16571628
+     1 size matrices : nz =             16559964
+     4 size matrices : nz =             16559964
+     5 size matrices : nz =             16533720
+    15 size matrices : nz =             13264884
+     3 size matrices : nz =             16559964
+     0 size matrices : nz =             14627385
+ ******************************************************
+ *   time step :       1      1      1       1.00000       1.00000  *
+ ******************************************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+
+ ==============================================================
+ Plasma_type        = X-Point Plasma
+ Xpoint_type        = Lower X-Point
+ Psi_bnd            =  -0.08047
+ --- Magnetic Axis --------------------------------------------
+ R_axis             =   1.64610
+ Z_axis             =   0.06547
+ Psi_axis           =  -0.32599
+ --- Lower X-Point --------------------------------------------
+ R_xpoint1          =   1.45120
+ Z_xpoint1          =  -0.97132
+ Psi_xpoint1        =  -0.08047
+ --- Boundary point (point defining LCFS) -------------------------
+ R_bnd              =   1.45120
+ Z_bnd              =  -0.97132
+ Psi_bnd            =  -0.08047
+ ==============================================================
+
+ *************************************
+ * X-point grid : Define Flux Values *
+ *************************************
+ *******************************
+ * MESHAC3                      *
+        1.000000        0.350000     9999.000000     9999.000000     9999.000000        0.100000
+ *******************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+  WARNING another solution :   0.99615701397580558             2221
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+  WARNING another solution :   0.99615701397580558             2221
+ ****************************************
+ *       construct global matrix        *
+ ****************************************
+  0# Elapsed time construct global matrix:            2.6524223
+ *********************************************
+ * Solving MHD system using iterative solver *
+ *********************************************
+ Setting block CSR permutations, nnz =    13264884  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       18196
+ set_block_csr_permutation time (s) =   2.0000000018626451E-002
+ Setting block CSR permutations, nnz =    14627385  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       20065
+ Setting block CSR permutations, nnz =    16533720  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       22680
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ set_block_csr_permutation time (s) =   2.4000000092200935E-002
+ Initializing preconditioner
+ Setting block CSR permutations, nnz =    16533720  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       22680
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ set_block_csr_permutation time (s) =   2.4000000092200935E-002
+ set_block_csr_permutation time (s) =   2.4000000092200935E-002
+ Setting block CSR permutations, nnz =    16584021  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       22749
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ Setting block CSR permutations, nnz =    16533720  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       22680
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ Setting block CSR permutations, nnz =    16571628  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22732
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ Setting block CSR permutations, nnz =    16559964  nloc =       17037  nblockloc =         631  block_size =          27  nnz_blocks =       22716
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ set_block_csr_permutation time (s) =   2.5000000023283064E-002
+ Setting block CSR permutations, nnz =    16533720  nloc =       17010  nblockloc =         630  block_size =          27  nnz_blocks =       22680
+ set_block_csr_permutation time (s) =   2.7000000001862645E-002
+  mode_family_id:    1 MPI ranks:           0           1           2           3           4           5           6           7
+  mode_family_id:    2 MPI ranks:           8           9          10          11          12          13          14          15
+  mode_family_id:    1 weight:   1.00 modes:           1
+  mode_family_id:    2 weight:   1.00 modes:           2           3
+           0 *********************************
+           0 *    distributing PC matrix     *
+           0 *********************************
+ Analyzing preconditioner
+ Using split communication for preconditioner construction           2
+           0 PC matrix: ng, nnz       90810    28851390
+           1 PC matrix: ng, nnz       90810           0
+           2 PC matrix: ng, nnz       90810           0
+           3 PC matrix: ng, nnz       90810           0
+           4 PC matrix: ng, nnz       90810           0
+           5 PC matrix: ng, nnz       90810           0
+           6 PC matrix: ng, nnz       90810           0
+           7 PC matrix: ng, nnz       90810           0
+           8 PC matrix: ng, nnz      181620   115405560
+           9 PC matrix: ng, nnz      181620           0
+          10 PC matrix: ng, nnz      181620           0
+          11 PC matrix: ng, nnz      181620           0
+          12 PC matrix: ng, nnz      181620           0
+          13 PC matrix: ng, nnz      181620           0
+          14 PC matrix: ng, nnz      181620           0
+          15 PC matrix: ng, nnz      181620           0
+ Elapsed time updating preconditioner (s):  1.86
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r1.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r3.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r2.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r4.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r5.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r6.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r7.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r6.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r7.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r1.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r2.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r3.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r4.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r5.coo
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n90810_r0.coo
+  0               ## Elapsed time analysis:           1.6702989
+  0              ## Elapsed time factorize:           2.2328640
+  0                  ## Elapsed time solve:           0.0132972
+ JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r0.coo
+  8               ## Elapsed time analysis:           6.7521517
+  8              ## Elapsed time factorize:           9.0144488
+  8                  ## Elapsed time solve:           0.0575521
+[GMRES] iteration 0 res =   9.930203E-09 rel.res =   1.000000E+00
+[GMRES] --- Restart ---
+[GMRES] iteration 1 res =   2.436906E-20 rel.res =   2.454035E-12
+  0                 #  Elapsed time Solve :           0.1648435
+          Number of iterations:     1
+  0           #  Elapsed time Final Update:           0.0023341
+
+ -------------------------------------------------------------------
+ After step 000001 (t_now= 1.000E+00):
+ -------------------------------------------------------------------
+ min,max deltas  = -8.61E+01 at     272410,  1.57E+02 at     265282,
+ W_mag,_kin      =  2.21E-01 ...  1.26E-36,  1.21E-09 ...  8.22E-37,
+ -------------------------------------------------------------------
+
+ ***************************************
+ * Integrals  (3D)                     *
+ ***************************************
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ Time :   0.100000E+01  0.293005E-06  0.293005E-06 [s]
+ Integrals_3D, SPI               : 
+ Volume_in                       :   1.000000E+00  1.414877E+01 [m^3]
+ Volume_ext                      :   1.000000E+00  3.082549E+00 [m^3]
+ Volume                          :   1.000000E+00  1.723132E+01 [m^3]
+ Surface area                    :   1.000000E+00  5.806562E+01[m^2]
+ density  (total/in/out)         :   1.000000E+00  1.910478E+20  1.883375E+20  2.710297E+18[ 10^20/m^3]
+ pressure (total/in/out)         :   1.000000E+00  7.103616E-02  7.098472E-02  5.144228E-05 [MJ]
+ magnetic pressure (total/in/out):   1.000000E+00  5.434527E+01  4.342211E+01  1.092317E+01 [MJ]
+ kinetic parallel (total/in/out) :   1.000000E+00  7.408676E-08  9.480350E-13  7.408581E-08 [MJ]
+ kinetic perp (total/in/out)     :   1.000000E+00  3.023690E-09  2.474154E-09  5.495357E-10 [MJ]
+ parallel momentum (total/in/out):   0.100000E+01  0.805663E-06  0.197149E-07  0.785948E-06 [kg m/s]
+ magnetic (total/in/out)         :   1.000000E+00  5.526932E-01  4.935110E-01  5.918223E-02 [MJ]
+ current  (in/out)               :   1.000000E+00 -1.012037E+00 -1.990363E-03 [MA]
+ int J*R  (in/out)               :   1.000000E+00 -1.620772E+06 -3.003774E+03 [Am]
+ heating  (in/out)               :   1.000000E+00  8.850115E+00  8.191024E-07 [MW]
+ Implicit heating  (total/in/out):   1.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00 [MW]
+ source   (in/out)               :   1.000000E+00  1.099163E+22  2.680374E+21 [10^20/m^3/s]
+ Ohmic    (in/out)               :   1.000000E+00  3.340323E+00  3.332176E+00  8.147048E-03 [MW]
+ li(3)                           :   1.000000E+00  9.300652E-01
+ betap(1)                        :   1.000000E+00  8.918466E-02
+ beta (total/in/out)             :   1.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+ vmec_beta (total/in/out)        :   1.000000E+00  1.307127E-03  1.634760E-03  4.709467E-06
+ sum ,time ,density_tot, pressure, Wkin_par, Wkin_perp, Wmag, Ohm, heating, source
+ sum   1.000000E+00  1.910478E+20  7.103616E-02  7.408676E-08  3.023690E-09  5.526932E-01  3.340323E+00  8.850116E+00  1.367201E+22
+ Integrals_3D, MGI              :   0.000000E+00  5.261065E+14
+ Radiation power (incl. backgr. imp) :   0.482668E+00 [MW]
+ Radiation power BACKGROUND     :   0.000000E+00 [MW]
+ Radiation power SANITY         :   0.482668E+00 [MW]
+ Radiation cooling power        :   0.482513E+00 [MW]
+ Radiation cooling power SANITY :   0.482642E+00 [MW]
+ Ionization power              :   0.170920E-04 [MW]
+ Electron-ion energy exchange    :   0.000000E+00 [MW]
+ min/max  1                 Psi -3.259845E-01 -6.335810E-02
+ min/max  2                   u -1.101008E-05  1.581059E-05
+ min/max  3                  zj -1.134362E-03  3.595752E+00
+ min/max  4               omega -4.273727E-03  3.580381E-03
+ min/max  5                 rho  9.117392E-03  1.000022E+00
+ min/max  6                 T_i  1.622426E-04  7.239672E-03
+ min/max  7               v_par -7.528045E-03  1.075539E-02
+ min/max  8                 T_e  1.616547E-04  7.239715E-03
+ min/max  9               rho_n -3.715751E-04  2.838159E-03
+  0           #  Elapsed time Diagnostics :           0.0853657
+  =============>, jorek2, filename = jorek000001.h5   
+  HDF5 file jorek000001.h5   
+ Exporting HDF5 restart file with rst_hdf5_version=           2
+  0              # Elapsed time ITERATION :          21.6121143
+ Finalizing solver
+  =============>, jorek2, filename = jorek_restart.h5 
+  HDF5 file jorek_restart.h5 
+ Exporting HDF5 restart file with rst_hdf5_version=           2
+ ****************************************************
+ * plotting solution : Psi                                                                -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            1           1
+  min/max :  -0.32598452567161734       -6.3358097916084113E-002
+ ****************************************************
+ * plotting solution : u                                                                  -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            2           1
+  min/max :   -1.1010083449962901E-005   1.5810592802220820E-005
+ ****************************************************
+ * plotting solution : zj                                                                 -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            3           1
+  min/max :   -1.1343619990739045E-003   3.5957517986950958     
+ ****************************************************
+ * plotting solution : omega                                                              -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            4           1
+  min/max :   -4.2737269487574591E-003   3.5803812834296640E-003
+ ****************************************************
+ * plotting solution : rho                                                                -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            5           1
+  min/max :    9.1173916038395572E-003   1.0000223886706758     
+ ****************************************************
+ * plotting solution : T_i                                                                -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            6           1
+  min/max :    1.6224264128354303E-004   7.2396721489517363E-003
+ ****************************************************
+ * plotting solution : v_par                                                              -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            7           1
+  min/max :   -7.5280445518811764E-003   1.0755393416807207E-002
+ ****************************************************
+ * plotting solution : T_e                                                                -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            8           1
+  min/max :    1.6165473935179965E-004   7.2397152642807777E-003
+ ****************************************************
+ * plotting solution : rho_n                                                              -1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  total            9           1
+  min/max :   -3.7157509060858733E-004   2.8381590390712474E-003
+ ****************************************************
+ * plotting solution : Psi                                                             (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :  -0.32598452567161734       -6.3358097916084113E-002
+ ****************************************************
+ * plotting solution : u                                                               (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -1.1010083449962777E-005   1.5810592802220881E-005
+ ****************************************************
+ * plotting solution : rho                                                             (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :    9.1173916038395555E-003   1.0000223886706758     
+ ****************************************************
+ * plotting solution : T_i                                                             (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :    1.6224264128354303E-004   7.2396721489517363E-003
+ ****************************************************
+ * plotting solution : v_par                                                           (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -7.5280445518811764E-003   1.0755393416807207E-002
+ ****************************************************
+ * plotting solution : T_e                                                             (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :    1.6165473935179965E-004   7.2397152642807777E-003
+ ****************************************************
+ * plotting solution : rho_n                                                           (n =  0)    1    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -3.7157509060858722E-004   2.8381590390712478E-003
+ ****************************************************
+ * plotting solution : Psi                                                             (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -5.7721053938277182E-019  -1.7724184479545348E-023
+ ****************************************************
+ * plotting solution : u                                                               (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -2.5665665835501786E-019   1.5847423777083122E-020
+ ****************************************************
+ * plotting solution : rho                                                             (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -3.8495079057829357E-018   3.1693061016859390E-018
+ ****************************************************
+ * plotting solution : T_i                                                             (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -9.7178511046460863E-021   9.7957612108756599E-021
+ ****************************************************
+ * plotting solution : v_par                                                           (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -1.8599292366699082E-021   1.9613296313052692E-021
+ ****************************************************
+ * plotting solution : T_e                                                             (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -9.7178502600721700E-021   9.7957617711138796E-021
+ ****************************************************
+ * plotting solution : rho_n                                                           (n =  1)    3    1
+ ****************************************************
+  elements :         2460
+  nodes    :         2539
+  min/max :   -2.6781349174695294E-020   2.7401068203931913E-019
+ ***************************************
+ * export_helena                       *
+ ***************************************
+ *********************************
+ *     find_axis                 *
+ *********************************
+ magnetic axis :     31    1.64610259    0.06546392   -0.32599043
+ *********************************
+ *     find_xpoint               *
+ *********************************
+ Lower X-point :   2425    1.45119170   -0.97145877   -0.08047089    0.00000000
+ *********************************
+ *     find_limiter              *
+ *********************************
+ R_lim   =      1.3591634
+ Z_lim   =      0.8826044
+ Psi_lim =     -0.0629582
+ LIMITER PLASMA   -0.063   1.359   0.883
+  x-point plasma
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+ amin :  0.52711 m
+ Rgeo :  1.61387 m
+ Bgeo :  2.19349 T
+ ***************************************
+ * Integrals                           *
+ ***************************************
+ psi_limit        :       -0.0816985
+ current          :       -1.0120374 MA
+ beta_p           :        0.0906029
+ beta_t           :        0.0017937
+ beta_n           :        0.2005450 [%]
+ Area             :        1.4108421 m^2
+ Volume           :       14.1487708 m^3
+ Heat.src (in/out):      2.1617051E-06     3.1536267E-13/ sqrt((mu_0)^3 rho_0) W
+ Part.src (in/out):      1.5782593E-04     3.5394978E-05
+ density  (total/in/out)  :    9.35473   9.22202   0.13271
+ pressure (total/in/out)  :    0.05951   0.05947   0.00004
+ current  (in/out)        :  -12.79710  -0.02372
+ ***********************************
+ *   find_flux_surfaces            *
+ ***********************************
+  end export_helena

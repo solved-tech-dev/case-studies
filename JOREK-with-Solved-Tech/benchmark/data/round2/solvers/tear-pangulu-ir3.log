@@ -1,0 +1,10 @@
+matrix /mnt/local/USER/jorek-bench-gpu-solvers-374989/tear.csr n=246386 nnz=123422572 version=26.48 reorder=L0 reps=2 irsteps=3 algo=-1 ngpu=0 license_status=0 
+gpu base used 0.41 GiB of 39.49 GiB
+upload 0.326 s (CSC 1.38 GiB, not in solver time)
+  rep 0 phase 2 relres 1.165e-15
+  rep 0 phase 4 relres 1.165e-15
+REP 0 analysis 0.549 factor 0.406 solve 0.283 refactor 0.400 resolve 0.226 | first 1.238 refac+solve 0.626 | handle 0.018 | peak used 20.06 GiB
+  rep 1 phase 2 relres 1.202e-15
+  rep 1 phase 4 relres 1.202e-15
+REP 1 analysis 0.542 factor 0.416 solve 0.234 refactor 0.414 resolve 0.227 | first 1.192 refac+solve 0.641 | handle 0.017 | peak used 20.20 GiB
+BEST analysis 0.542 factor 0.406 solve 0.234 refactor 0.400 resolve 0.226 | first 1.192 refac+solve 0.626 | peak used (after phases) 20.20 GiB

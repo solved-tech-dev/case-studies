@@ -1,0 +1,33 @@
+##### e2e-pangulu a100 2026-11-30T22:20:57+00:00
+##### Intel(R) Xeon(R) Silver 4210 CPU @ 2.20GHz; 16 cores visible
+NVIDIA A100-PCIE-40GB, 580.173.02, 40960 MiB, 1323520020744
+NVIDIA TITAN RTX, 580.173.02, 24576 MiB, 1324819033750
+=== pellet 2026-11-30T22:20:57+00:00
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 2
+  },
+  "config": [
+    "L0",
+    "L2"
+  ],
+  "status": "ok"
+}
+rc=0
+=== aug_spi 2026-11-30T22:23:12+00:00
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 0
+  },
+  "config": [
+    "L0",
+    "L2"
+  ],
+  "status": "ok"
+}
+rc=0
+E2E_PANGULU_OK

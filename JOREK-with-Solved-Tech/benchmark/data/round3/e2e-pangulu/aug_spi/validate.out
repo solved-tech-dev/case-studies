@@ -1,0 +1,27 @@
+{
+  "case": "aug_spi",
+  "steps": 5,
+  "gmres_iterations": [
+    2,
+    5,
+    6,
+    6,
+    6
+  ],
+  "reference_iterations": [
+    2,
+    5,
+    6,
+    6,
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 0
+  },
+  "config": [
+    "L0",
+    "L2"
+  ],
+  "status": "ok"
+}

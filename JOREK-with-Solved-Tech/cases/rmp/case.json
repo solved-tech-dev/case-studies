@@ -1,0 +1,49 @@
+{
+  "case": "rmp",
+  "physics": "Reduced MHD with parallel flow (model 303), JET boundary, n = 3 external perturbation from JET coils",
+  "source": {
+    "program": "JOREK",
+    "revision": "eaf299a66774dc6af66a86c9fad6b369cc43a459",
+    "testcase": "rmp_single_303",
+    "url": "https://github.com/iterorganization/JOREK/tree/eaf299a66774dc6af66a86c9fad6b369cc43a459/reg_tests/testcases/rmp_single_303",
+    "changes": "poloidal grid refined; start.h5 is the equilibrium computed on the refined grid by the same revision"
+  },
+  "model": "303",
+  "config": "model=303 n_tor=3 n_coord_tor=1 l_pol_domm=0 n_plane=4 n_coord_period=1 n_period=3",
+  "input": "input/",
+  "files": {
+    "RMP_psi_cos_JET_N3.txt": "8c492c5b929adfa668e7ae471788499cdcab285a13639732d6d03da6e1d1458d",
+    "RMP_psi_sin_JET_N3.txt": "6014d47d413dba57b14ad3c386cd4000087a8da18b5f01c57133008a29308d2a",
+    "RMP_start_time.dat": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+    "input": "ac2e86f0f998d3e002dc8129df4f63c54d50fe5b0e9ca6523c57e7f6d9d5cbb9",
+    "start.h5": "04a5f0838f56a94cf84c6f12582a5e3f41f363e61a574dacf652c58ec3bef8e5"
+  },
+  "mpi_ranks": 2,
+  "steps": 3,
+  "solver": {
+    "package": "PanguLU 26.48 CUDA 13",
+    "reordering": "L0",
+    "reuse_level": "L2",
+    "omp_threads_per_rank": 8
+  },
+  "blocks": [
+    {
+      "n": 124299,
+      "nnz": 31022047
+    },
+    {
+      "n": 248598,
+      "nnz": 124088188
+    }
+  ],
+  "gmres_iterations": [
+    1,
+    1,
+    2
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 4
+  },
+  "note": "With tstep = 5 this starting state diverges at step 4 with both MUMPS and PanguLU; the example runs three steps."
+}

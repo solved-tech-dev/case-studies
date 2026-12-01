@@ -1,0 +1,10 @@
+matrix /mnt/local/USER/jorek-bench-gpu-solvers-374984/rmp.csr n=248598 nnz=124088188 version=26.48 reorder=L0 reps=2 irsteps=0 algo=-1 ngpu=0 license_status=0 
+gpu base used 0.41 GiB of 39.49 GiB
+upload 0.333 s (CSC 1.39 GiB, not in solver time)
+  rep 0 phase 2 relres 1.291e-01
+  rep 0 phase 4 relres 1.291e-01
+REP 0 analysis 0.521 factor 0.348 solve 0.021 refactor 0.345 resolve 0.021 | first 0.891 refac+solve 0.366 | handle 0.018 | peak used 19.34 GiB
+  rep 1 phase 2 relres 1.291e-01
+  rep 1 phase 4 relres 1.291e-01
+REP 1 analysis 0.529 factor 0.348 solve 0.022 refactor 0.347 resolve 0.022 | first 0.899 refac+solve 0.369 | handle 0.017 | peak used 19.34 GiB
+BEST analysis 0.521 factor 0.348 solve 0.021 refactor 0.345 resolve 0.021 | first 0.891 refac+solve 0.366 | peak used (after phases) 19.34 GiB

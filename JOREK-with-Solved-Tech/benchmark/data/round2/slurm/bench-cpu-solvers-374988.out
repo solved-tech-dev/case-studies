@@ -1,0 +1,35 @@
+##### cpu-solvers intel9462 2026-11-30T22:22:32+00:00
+##### Intel(R) Xeon(R) CPU Max 9462; 64 cores visible
+=== pellet mumps 16x4
+rc=0
+  rep 2 phase 4 relres 1.700e-09
+BEST analysis 2.503 factor 6.002 solve 0.023 refactor 6.103 resolve 0.022 | first 8.654 refac+solve 6.125
+=== pellet pardiso
+rc=0
+  rep 1 phase 4 relres 1.780e-13  refinement steps done=2 perturbed pivots=0
+BEST analysis 10.792 factor 2.637 solve 1.270 refactor 3.925 resolve 1.491 | first 14.869 refac+solve 5.577
+=== aug_spi mumps 16x4
+rc=0
+  rep 2 phase 4 relres 1.586e-13
+BEST analysis 2.294 factor 5.003 solve 0.020 refactor 4.876 resolve 0.020 | first 7.470 refac+solve 4.896
+=== aug_spi pardiso
+rc=0
+  rep 1 phase 4 relres 6.503e-15  refinement steps done=2 perturbed pivots=0
+BEST analysis 10.192 factor 2.336 solve 1.398 refactor 3.382 resolve 1.166 | first 14.437 refac+solve 4.800
+=== rmp mumps 16x4
+rc=0
+  rep 2 phase 4 relres 2.682e-12
+BEST analysis 2.500 factor 4.033 solve 0.021 refactor 4.040 resolve 0.019 | first 6.601 refac+solve 4.058
+=== rmp pardiso
+rc=0
+  rep 1 phase 4 relres 1.597e-15  refinement steps done=2 perturbed pivots=0
+BEST analysis 14.577 factor 1.736 solve 1.204 refactor 2.417 resolve 1.276 | first 17.874 refac+solve 3.692
+=== tear mumps 16x4
+rc=0
+  rep 2 phase 4 relres 6.810e-11
+BEST analysis 2.489 factor 4.505 solve 0.021 refactor 4.606 resolve 0.021 | first 7.040 refac+solve 4.627
+=== tear pardiso
+rc=0
+  rep 1 phase 4 relres 1.282e-15  refinement steps done=2 perturbed pivots=0
+BEST analysis 5.377 factor 2.280 solve 1.248 refactor 3.453 resolve 1.368 | first 8.904 refac+solve 4.821
+CPU_SOLVERS_OK

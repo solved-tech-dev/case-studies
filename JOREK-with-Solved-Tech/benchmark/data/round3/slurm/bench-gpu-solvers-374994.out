@@ -1,0 +1,57 @@
+##### gpu-solvers a100 2026-11-30T23:29:35+00:00
+##### Intel(R) Xeon(R) Silver 4210 CPU @ 2.20GHz; 16 cores visible
+NVIDIA A100-PCIE-40GB, 580.173.02, 40960 MiB, 1323520020744
+NVIDIA TITAN RTX, 580.173.02, 24576 MiB, 1324819033750
+=== pellet pangulu
+rc=0
+  rep 1 phase 2 relres 4.346e-02
+  rep 1 phase 4 relres 4.346e-02
+BEST analysis 0.561 factor 0.447 solve 0.027 refactor 0.448 resolve 0.028 | first 1.035 refac+solve 0.476 | peak used (after phases) 20.12 GiB
+=== pellet pangulu + 3 refinement steps
+rc=0
+  rep 1 phase 4 relres 1.214e-15
+BEST analysis 0.551 factor 0.449 solve 0.248 refactor 0.446 resolve 0.244 | first 1.260 refac+solve 0.690 | peak used (after phases) 20.12 GiB
+=== pellet cudss
+rc=0
+  rep 1 phase 4 relres 9.288e-05
+BEST analysis 8.342 factor 0.677 solve 0.007 refactor 0.672 resolve 0.007 | first 9.026 refac+solve 0.680 | peak used (after phases) 9.64 GiB
+=== aug_spi pangulu
+rc=0
+  rep 1 phase 2 relres 2.015e-01
+  rep 1 phase 4 relres 2.015e-01
+BEST analysis 0.511 factor 0.376 solve 0.026 refactor 0.368 resolve 0.025 | first 0.913 refac+solve 0.393 | peak used (after phases) 17.76 GiB
+=== aug_spi pangulu + 3 refinement steps
+rc=0
+  rep 1 phase 4 relres 2.695e-15
+BEST analysis 0.507 factor 0.359 solve 0.228 refactor 0.357 resolve 0.223 | first 1.100 refac+solve 0.584 | peak used (after phases) 17.61 GiB
+=== aug_spi cudss
+rc=0
+  rep 1 phase 4 relres 3.517e-03
+BEST analysis 7.027 factor 0.569 solve 0.007 refactor 0.564 resolve 0.007 | first 7.602 refac+solve 0.570 | peak used (after phases) 8.54 GiB
+=== rmp pangulu
+rc=0
+  rep 1 phase 2 relres 1.291e-01
+  rep 1 phase 4 relres 1.291e-01
+BEST analysis 0.521 factor 0.345 solve 0.021 refactor 0.341 resolve 0.021 | first 0.890 refac+solve 0.362 | peak used (after phases) 19.34 GiB
+=== rmp pangulu + 3 refinement steps
+rc=0
+  rep 1 phase 4 relres 1.282e-15
+BEST analysis 0.510 factor 0.333 solve 0.218 refactor 0.330 resolve 0.212 | first 1.072 refac+solve 0.542 | peak used (after phases) 19.28 GiB
+=== rmp cudss
+rc=0
+  rep 1 phase 4 relres 4.213e-02
+BEST analysis 8.807 factor 0.635 solve 0.006 refactor 0.630 resolve 0.006 | first 9.448 refac+solve 0.637 | peak used (after phases) 9.16 GiB
+=== tear pangulu
+rc=0
+  rep 1 phase 2 relres 2.004e-08
+  rep 1 phase 4 relres 2.004e-08
+BEST analysis 0.543 factor 0.404 solve 0.024 refactor 0.404 resolve 0.023 | first 0.971 refac+solve 0.428 | peak used (after phases) 20.05 GiB
+=== tear pangulu + 3 refinement steps
+rc=0
+  rep 1 phase 4 relres 1.184e-15
+BEST analysis 0.519 factor 0.408 solve 0.234 refactor 0.402 resolve 0.226 | first 1.161 refac+solve 0.628 | peak used (after phases) 20.32 GiB
+=== tear cudss
+rc=0
+  rep 1 phase 4 relres 1.486e-12
+BEST analysis 6.521 factor 0.665 solve 0.007 refactor 0.662 resolve 0.007 | first 7.193 refac+solve 0.669 | peak used (after phases) 9.67 GiB
+GPU_SOLVERS_OK

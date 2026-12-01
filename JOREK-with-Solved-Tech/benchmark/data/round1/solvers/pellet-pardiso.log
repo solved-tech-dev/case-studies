@@ -1,0 +1,11 @@
+matrix /mnt/local/USER/jorek-bench-cpu-solvers-374983/pellet.csr n=247716 nnz=123125240 threads=64 reps=2 PARDISO_IPARM=(pardisoinit defaults)
+  iparm (one-based): (2) ordering=2 (8) refinement steps=2 (10) pivot perturbation=13 (11) scaling=1 (13) matching=1 (24) factorization=0 (35) base=0
+  rep 0 phase 2 relres 1.249e-13  refinement steps done=2 perturbed pivots=0
+  rep 0 phase 4 relres 3.537e-13  refinement steps done=2 perturbed pivots=0
+REP 0 analysis 11.560 factor 3.852 solve 1.582 refactor 4.417 resolve 1.854 | first 16.994 refac+solve 6.270
+  factor nnz(18)=880381824  peak analysis KB(15)=6339054  perm KB(16)=4291587  factor KB(17)=8564346
+  rep 1 phase 2 relres 4.860e-14  refinement steps done=2 perturbed pivots=0
+  rep 1 phase 4 relres 1.004e-13  refinement steps done=2 perturbed pivots=0
+REP 1 analysis 10.810 factor 2.933 solve 1.331 refactor 4.550 resolve 1.444 | first 15.074 refac+solve 5.994
+  factor nnz(18)=880381824  peak analysis KB(15)=6339054  perm KB(16)=4291587  factor KB(17)=8564346
+BEST analysis 10.810 factor 2.933 solve 1.331 refactor 4.417 resolve 1.444 | first 15.074 refac+solve 5.994

@@ -1,0 +1,186 @@
+{
+  "_note": "Numbers published in the PanguLU 26.48 JOREK article (default-baseline edition): median of three rounds, unmodified JOREK eaf299a6 and every solver library with its defaults, as produced by this benchmark (standalone: figures 2/4/6/8 in seconds, [first, refactorization+solve]; in_jorek: figure 9 in seconds; ranges: ratios quoted in the text).",
+  "matrices": {
+    "pellet": {
+      "n": 247716,
+      "nnz": 123125240
+    },
+    "aug_spi": {
+      "n": 181620,
+      "nnz": 115405560
+    },
+    "rmp": {
+      "n": 248598,
+      "nnz": 124088188
+    },
+    "tear": {
+      "n": 246386,
+      "nnz": 123422572
+    }
+  },
+  "standalone": {
+    "pellet": {
+      "MUMPS": [
+        8.747,
+        6.149
+      ],
+      "PARDISO": [
+        15.074,
+        5.964
+      ],
+      "cuDSS": [
+        9.026,
+        0.68
+      ],
+      "PanguLU": [
+        1.035,
+        0.476
+      ]
+    },
+    "aug_spi": {
+      "MUMPS": [
+        7.47,
+        4.961
+      ],
+      "PARDISO": [
+        14.437,
+        4.8
+      ],
+      "cuDSS": [
+        7.602,
+        0.57
+      ],
+      "PanguLU": [
+        0.901,
+        0.393
+      ]
+    },
+    "rmp": {
+      "MUMPS": [
+        6.59,
+        4.043
+      ],
+      "PARDISO": [
+        17.264,
+        3.977
+      ],
+      "cuDSS": [
+        9.482,
+        0.637
+      ],
+      "PanguLU": [
+        0.89,
+        0.362
+      ]
+    },
+    "tear": {
+      "MUMPS": [
+        7.134,
+        4.528
+      ],
+      "PARDISO": [
+        8.904,
+        4.821
+      ],
+      "cuDSS": [
+        7.266,
+        0.669
+      ],
+      "PanguLU": [
+        0.971,
+        0.426
+      ]
+    }
+  },
+  "in_jorek": {
+    "pellet 1": {
+      "MUMPS": 13.67,
+      "PanguLU": 2.57
+    },
+    "aug_spi 1": {
+      "MUMPS": 12.72,
+      "PanguLU": 2.31
+    },
+    "rmp 1": {
+      "MUMPS": 20.51,
+      "PanguLU": 2.41
+    },
+    "tear 1": {
+      "MUMPS": 17.82,
+      "PanguLU": 2.52
+    },
+    "pellet 4": {
+      "MUMPS": 10.14,
+      "PanguLU": 0.73
+    },
+    "rmp 2": {
+      "MUMPS": 17.08,
+      "PanguLU": 0.62
+    },
+    "rmp 3": {
+      "MUMPS": 17.09,
+      "PanguLU": 0.63
+    }
+  },
+  "ranges": {
+    "first: MUMPS / PanguLU": [
+      7.35,
+      8.45
+    ],
+    "refactorization: MUMPS / PanguLU": [
+      10.63,
+      12.92
+    ],
+    "first: cuDSS / PanguLU": [
+      7.48,
+      10.65
+    ],
+    "first: PARDISO / PanguLU": [
+      9.17,
+      19.4
+    ],
+    "first: MUMPS / PanguLU with 3 refinement steps": [
+      6.15,
+      7.35
+    ],
+    "in JOREK first: MUMPS / PanguLU": [
+      5.33,
+      8.52
+    ],
+    "in JOREK refactorization: MUMPS / PanguLU": [
+      13.83,
+      27.36
+    ]
+  },
+  "range_defs": {
+    "first: MUMPS / PanguLU": [
+      "MUMPS",
+      "PanguLU",
+      "first"
+    ],
+    "refactorization: MUMPS / PanguLU": [
+      "MUMPS",
+      "PanguLU",
+      "refac_solve"
+    ],
+    "first: cuDSS / PanguLU": [
+      "cuDSS",
+      "PanguLU",
+      "first"
+    ],
+    "first: PARDISO / PanguLU": [
+      "PARDISO",
+      "PanguLU",
+      "first"
+    ],
+    "first: MUMPS / PanguLU with 3 refinement steps": [
+      "MUMPS",
+      "PanguLU+IR3",
+      "first"
+    ]
+  },
+  "gmres_same_steps": [
+    14,
+    18
+  ]
+}

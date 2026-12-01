@@ -1,0 +1,47 @@
+{
+  "case": "pellet",
+  "physics": "Reduced MHD with parallel flow (model 303), ASDEX Upgrade boundary, frozen fuel pellet",
+  "source": {
+    "program": "JOREK",
+    "revision": "eaf299a66774dc6af66a86c9fad6b369cc43a459",
+    "testcase": "pellet_303_aug",
+    "url": "https://github.com/iterorganization/JOREK/tree/eaf299a66774dc6af66a86c9fad6b369cc43a459/reg_tests/testcases/pellet_303_aug",
+    "changes": "poloidal grid refined; start.h5 is the equilibrium computed on the refined grid by the same revision"
+  },
+  "model": "303",
+  "config": "model=303 n_tor=3 n_coord_tor=1 l_pol_domm=0 n_plane=4 n_coord_period=1 n_period=1",
+  "input": "input/",
+  "files": {
+    "input": "a2cf5196be17c6d82b900213af18c73eb9268616b8e1a4f978ccf64a341882f4",
+    "start.h5": "84d900b1e9560cce8da17bbb06f22983933cd76a3da452a9a5dadf60bfd0a031"
+  },
+  "mpi_ranks": 2,
+  "steps": 5,
+  "solver": {
+    "package": "PanguLU 26.48 CUDA 13",
+    "reordering": "L0",
+    "reuse_level": "L2",
+    "omp_threads_per_rank": 8
+  },
+  "blocks": [
+    {
+      "n": 123858,
+      "nnz": 30781310
+    },
+    {
+      "n": 247716,
+      "nnz": 123125240
+    }
+  ],
+  "gmres_iterations": [
+    3,
+    13,
+    13,
+    5,
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 2
+  }
+}

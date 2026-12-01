@@ -1,0 +1,7 @@
+##### collect intel9462 2026-11-30T23:53:30+00:00
+##### Intel(R) Xeon(R) CPU Max 9462; 2 cores visible
+wrote /home/USER/projects/JOREK-with-Solved-Tech/_work/benchmark/report/numbers.json and /home/USER/projects/JOREK-with-Solved-Tech/_work/benchmark/report/check.md
+figures: /home/USER/projects/JOREK-with-Solved-Tech/_work/benchmark/report/figures/perf_*.png
+note: h5py not installed; simulation figures skipped (pip install h5py)
+summary: /home/USER/projects/JOREK-with-Solved-Tech/_work/benchmark/report/check.md
+COLLECT_OK

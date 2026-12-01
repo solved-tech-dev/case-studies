@@ -1,0 +1,37 @@
+# JOREK Makefile.inc for the CPU baseline node (GNU Fortran, Intel MPI, MUMPS 5.9.1 with METIS, MKL ScaLAPACK).
+# Placeholders such as @FFTW_HOME@ are replaced from the site file; util/config.sh sets MODEL.
+MODEL = model303
+FC  = mpif90
+CC  = mpicc
+CXX = mpicxx
+FFLAGS_OMP = -fopenmp
+FFLAGS = -fallow-argument-mismatch -fdefault-real-8 -fdefault-double-8 -O2 -march=native
+USE_HIPS = 0
+USE_PASTIX = 0
+USE_PASTIX_MURGE = 0
+USE_PASTIX6 = 0
+USE_MUMPS = 1
+USE_WSMP = 0
+USE_FFTW = 1
+USE_HDF5 = 1
+USE_BLOCK = 0
+USE_BOOST = 0
+USE_STD_BESSELK = 0
+USE_TASKLOOP = 0
+FFTW_HOME = @FFTW_HOME@
+LIBFFTW   = -L$(FFTW_HOME)/lib -lfftw3
+INC_FFTW  = -I$(FFTW_HOME)/include
+HDF5_HOME = @CPU_DEPS@/hdf5
+HDF5INCLUDE = $(HDF5_HOME)/include
+HDF5LIB = -L$(HDF5_HOME)/lib -lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -lz -ldl
+LIBS += -Wl,-rpath,$(FFTW_HOME)/lib
+LIBS += -Wl,-rpath,$(HDF5_HOME)/lib
+MUMPS_HOME = @CPU_DEPS@/mumps
+INC_MUMPS = $(MUMPS_HOME)/include
+LIB_MUMPS = -L$(MUMPS_HOME)/lib -ldmumps -lmumps_common
+ORDLIB    = -L$(MUMPS_HOME)/lib -lpord -L@METIS@/lib -lmetis -Wl,-rpath,@METIS@/lib
+SCALAP    = -L@MKLROOT@/lib -lmkl_scalapack_lp64 -lmkl_blacs_intelmpi_lp64
+LIBLAPACK = -L@MKLROOT@/lib -lmkl_@MKL_INTERFACE@ -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl
+LIBBLAS   =
+OPENMP_LIB = -fopenmp
+LIBS += -Wl,-rpath,@MKLROOT@/lib

@@ -1,0 +1,61 @@
+{
+  "case": "aug_spi",
+  "physics": "Model 600 with neutrals and separate ion and electron temperatures, ASDEX Upgrade boundary, shattered pellet fragments",
+  "source": {
+    "program": "JOREK",
+    "revision": "eaf299a66774dc6af66a86c9fad6b369cc43a459",
+    "testcase": "AUGSPI_600_vpar_TiTe_rhon",
+    "url": "https://github.com/iterorganization/JOREK/tree/eaf299a66774dc6af66a86c9fad6b369cc43a459/reg_tests/testcases/AUGSPI_600_vpar_TiTe_rhon",
+    "changes": "poloidal grid refined; start.h5 is the equilibrium computed on the refined grid by the same revision"
+  },
+  "model": "600",
+  "config": "model=600 n_tor=3 n_coord_tor=1 l_pol_domm=0 n_plane=4 n_coord_period=1 n_period=1 with_vpar=.true. with_TiTe=.true. with_neutrals=.true. with_impurities=.false. with_refluid=.false.",
+  "input": "input/",
+  "files": {
+    "acd89_ar.dat": "5dd705808c489b75bb3dd605c266835046a73a5ca4516b00429503017f9b3e9b",
+    "ccd89_ar.dat": "f2ba68fcdcca224a12e361b3b701d946ba43be9d5c7be580fdb17634dfee6435",
+    "dperp.dat": "de4c5aaf351eff4adc5e7e28f443d4430924a40cf015ac58d866dec11bcbb13b",
+    "ffp.dat": "6dae627ece31095f6d49a79ef003e418027a31b2c6df5c37bf8e4269b00b5b0d",
+    "input": "f06c9102fee961009cc0994b20564d4caf9d5b7f32cdfffa4a778f553c5640a2",
+    "pls89_ar.dat": "508ecebd6c42092287fd7946e8154495c6398bd19efdf09d4a90f9056b8fb433",
+    "plt89_ar.dat": "8b68b00c4ce4d15e597af9448205ddaa248c37c669aa47d1f00c28783a79bbf6",
+    "prb89_ar.dat": "2fa9f8a6e67d9f6b165dbebdb4568405c7731a6751f95c8588c2d64857e52524",
+    "prc89_ar.dat": "104b4e1d1ea6c8062ae47434cea78204c5189c6b4c0a823f92c20bbc563f1b57",
+    "qcd89_ar.dat": "9fec7367ec3fd49347b2cb92b57768f5e4fbac188c5d2b15ffd41bb3a8f68d5d",
+    "rho.dat": "fa03c0b994b7d88aeebb501c96073c2c6f35e18ec770c384a89ce51c41c1f22e",
+    "scd89_ar.dat": "f4ff31d4455be0e78101f8900043eb9a14e11a5b1dbccbf6479008f19d572c38",
+    "start.h5": "ad5908cbe32719ffc65fb058150bb4b0ebfb85bc13d072a12e98b7f336c50e7a",
+    "t.dat": "0bb18d6e1bc2e1eadb5df63071e1da60703cb35a2dfe9caa7bffb038bafabc18",
+    "xcd89_ar.dat": "9fec7367ec3fd49347b2cb92b57768f5e4fbac188c5d2b15ffd41bb3a8f68d5d",
+    "zkperp.dat": "d09d4c0d2c3f773f3e1c1b2688dbdf51d4f6a6397067826f824a3f6a7791638f"
+  },
+  "mpi_ranks": 2,
+  "steps": 5,
+  "solver": {
+    "package": "PanguLU 26.48 CUDA 13",
+    "reordering": "L0",
+    "reuse_level": "L2",
+    "omp_threads_per_rank": 8
+  },
+  "blocks": [
+    {
+      "n": 90810,
+      "nnz": 28851390
+    },
+    {
+      "n": 181620,
+      "nnz": 115405560
+    }
+  ],
+  "gmres_iterations": [
+    2,
+    5,
+    6,
+    6,
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 0
+  }
+}

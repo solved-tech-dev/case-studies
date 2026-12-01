@@ -1,0 +1,12 @@
+matrix /mnt/local/USER/jorek-bench-gpu-solvers-374994/pellet.csr n=247716 nnz=123125240 cudss=1.0.0 reorder_alg=0 host_threads=0 reps=2 matching_alg=-1 ir_n_steps=-1
+gpu base used 0.41 GiB of 39.49 GiB
+upload 0.324 s (CSR 1.38 GiB, not in solver time)
+  memory estimates (bytes): permanent dev 7.78 GiB, peak dev 7.78 GiB, permanent host 0.02 GiB, peak host 1.40 GiB
+  LU nnz 771109472  npivots 0  flops 2.990e+12
+  rep 0 phase 2 relres 8.646e-05
+  rep 0 phase 4 relres 8.895e-05
+REP 0 analysis 9.004 factor 0.682 solve 0.035 refactor 0.674 resolve 0.007 | first 9.720 refac+solve 0.681 | peak used 9.64 GiB
+  rep 1 phase 2 relres 8.952e-05
+  rep 1 phase 4 relres 9.288e-05
+REP 1 analysis 8.342 factor 0.677 solve 0.007 refactor 0.672 resolve 0.007 | first 9.026 refac+solve 0.680 | peak used 9.64 GiB
+BEST analysis 8.342 factor 0.677 solve 0.007 refactor 0.672 resolve 0.007 | first 9.026 refac+solve 0.680 | peak used (after phases) 9.64 GiB

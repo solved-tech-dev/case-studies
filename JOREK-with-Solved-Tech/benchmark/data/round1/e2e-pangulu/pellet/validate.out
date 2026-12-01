@@ -1,0 +1,27 @@
+{
+  "case": "pellet",
+  "steps": 5,
+  "gmres_iterations": [
+    4,
+    13,
+    13,
+    5,
+    6
+  ],
+  "reference_iterations": [
+    3,
+    13,
+    13,
+    5,
+    6
+  ],
+  "pangulu_calls": {
+    "full": 2,
+    "refactor": 2
+  },
+  "config": [
+    "L0",
+    "L2"
+  ],
+  "status": "ok"
+}

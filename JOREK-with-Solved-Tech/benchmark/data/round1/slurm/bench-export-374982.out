@@ -1,0 +1,54 @@
+##### export intel9462 2026-11-30T22:10:20+00:00
+##### Intel(R) Xeon(R) CPU Max 9462; 4 cores visible
+=== pellet 2026-11-30T22:10:20+00:00
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r0.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r1.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r2.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r3.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r4.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r5.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r6.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-pellet/A_n123858_r7.coo
+coo2csr: /mnt/NAS01/USER/jorek-benchmark/mats/pellet.csr n=247716 coo_entries=123125240 csr_nnz=123125240 nnz/row=497.0 diag_present=247716 files=8
+EXPORTED pellet n=247716 rc=0
+=== aug_spi 2026-11-30T22:11:07+00:00
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r0.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r1.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r2.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r3.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r4.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r5.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r6.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-aug_spi/A_n181620_r7.coo
+coo2csr: /mnt/NAS01/USER/jorek-benchmark/mats/aug_spi.csr n=181620 coo_entries=115405560 csr_nnz=115405560 nnz/row=635.4 diag_present=181620 files=8
+EXPORTED aug_spi n=181620 rc=0
+=== rmp 2026-11-30T22:11:59+00:00
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r0.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r1.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r2.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r3.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r4.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r5.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r6.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-rmp/A_n124299_r7.coo
+coo2csr: /mnt/NAS01/USER/jorek-benchmark/mats/rmp.csr n=248598 coo_entries=124088188 csr_nnz=124088188 nnz/row=499.2 diag_present=248598 files=8
+EXPORTED rmp n=248598 rc=0
+=== tear 2026-11-30T22:12:54+00:00
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r0.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r1.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r2.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r3.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r4.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r5.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r6.coo
+      1  JOREK_EXPORT wrote /mnt/local/USER/jorek-bench-export-374982/exp-tear/A_n123193_r7.coo
+coo2csr: /mnt/NAS01/USER/jorek-benchmark/mats/tear.csr n=246386 coo_entries=123422572 csr_nnz=123422572 nnz/row=500.9 diag_present=246386 files=8
+EXPORTED tear n=246386 rc=0
+total 5706664
+drwxr-xr-x 2 USER USER       4096 Nov 30 22:13 .
+drwxr-xr-x 3 USER USER       4096 Nov 30 22:10 ..
+-rw-r--r-- 1 USER USER 1387046180 Nov 30 22:11 aug_spi.csr
+-rw-r--r-- 1 USER USER 1480475492 Nov 30 22:11 pellet.csr
+-rw-r--r-- 1 USER USER 1492041452 Nov 30 22:12 rmp.csr
+-rw-r--r-- 1 USER USER 1484027516 Nov 30 22:13 tear.csr
+EXPORT_OK
