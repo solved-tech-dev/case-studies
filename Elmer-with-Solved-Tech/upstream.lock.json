@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/ElmerCSC/elmerfem.git",
+  "commit": "7a29c6258b6174c48c38778b7f8f14a7e53cbb8a",
+  "baseline_files_sha256": {
+    "fem/src/CMakeLists.txt": "ce26f7dbe9f7773d940ce3b7db48c4c7d9cc23900762d1e59f5daecd1dd7a833",
+    "fem/src/DefUtils.F90": "2e0bce05a40ccf91f2e36286e48ef96e272a19012e6bceca41866cc3e33f27d6",
+    "fem/src/ElmerSolver.F90": "353a90e5871e0b107167f8aabb01caedae8d22e65c35a2ad6f9bdd521fba1511",
+    "fem/src/IterSolve.F90": "be4d91e66e47e9f38952c5d7607928f296ffe2949430c973077aa426397ced65",
+    "fem/src/IterativeMethods.F90": "edf0027821220d520a5532ee3f2cdf27eb98c85cd8c9cbbc0ed6aa4be57a6c31",
+    "fem/src/MeshLoad.F90": "089d92f6d6e66972a8a3d969ce10d6d8212f2380723fda1aa7fd8919479dd1f6",
+    "fem/src/SOLVER.KEYWORDS": "f3c3d30d3cf95247ef51f4dbf990e7801ae96abaf1cd3597f442d7ec8d524212",
+    "fem/src/SolveCore.F90": "ec0d4fdee16613ab243d710b6b51929b2c98da0df3f4ac237fb047a7a7b994b5",
+    "fem/src/SolveHypre.c": "8e5424ef5ef0f8f981aa248b7354becad35edaec35b5df3b4ab1c96c0c14d4d1",
+    "fem/src/modules/StatElecSolve.F90": "eaa2e7a8dfef5841e6593554135586dfcb163307c4b74883173d7506d5610116"
+  }
+}

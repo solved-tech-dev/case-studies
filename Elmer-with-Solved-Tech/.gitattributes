@@ -1,0 +1,3 @@
+# Preserve the whitespace of the source snapshot represented by this patch.
+*.patch -whitespace
+licenses/* -whitespace
