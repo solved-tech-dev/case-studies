@@ -1,0 +1,520 @@
+--- a/fem/src/CMakeLists.txt
++++ b/fem/src/CMakeLists.txt
+@@ -167,7 +167,37 @@
+ ENDIF()
+ 
+ ADD_LIBRARY(mpi_stubs SHARED mpif_stubs.F90)
++OPTION(WITH_LinglongAMG "Enable the LinglongAMG Elmer adapter" OFF)
++OPTION(WITH_XianzhiKrylov "Enable the XianzhiKrylov Elmer adapter" OFF)
++IF(WITH_LinglongAMG OR WITH_XianzhiKrylov)
++  FIND_PACKAGE(CUDAToolkit REQUIRED)
++  LIST(APPEND solverlib_SOURCES ElmerLinglongAMGXianzhiKrylov.F90 ElmerLinglongAMGXianzhiKrylov.cpp)
++ENDIF()
++FIND_PACKAGE(OpenSSL REQUIRED)
++LIST(APPEND solverlib_SOURCES ElmerCampaignObserve.F90 ElmerCampaignObserve.cpp)
+ ADD_LIBRARY(elmersolver SHARED ${solverlib_SOURCES})
++TARGET_LINK_LIBRARIES(elmersolver OpenSSL::Crypto)
++IF(WITH_LinglongAMG OR WITH_XianzhiKrylov)
++  TARGET_LINK_LIBRARIES(elmersolver CUDA::cudart)
++  SET_PROPERTY(TARGET elmersolver PROPERTY CXX_STANDARD 17)
++  SET_PROPERTY(TARGET elmersolver PROPERTY CXX_STANDARD_REQUIRED ON)
++ENDIF()
++IF(WITH_LinglongAMG)
++  SET(LinglongAMG_ROOT "" CACHE PATH "LinglongAMG SDK root")
++  FIND_PATH(LinglongAMG_INCLUDE_DIR linglongamg.h PATHS "${LinglongAMG_ROOT}/include" "${LinglongAMG_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
++  FIND_LIBRARY(LinglongAMG_LIBRARY linglongamg PATHS "${LinglongAMG_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
++  TARGET_INCLUDE_DIRECTORIES(elmersolver PRIVATE "${LinglongAMG_INCLUDE_DIR}")
++  TARGET_LINK_LIBRARIES(elmersolver "${LinglongAMG_LIBRARY}")
++  TARGET_COMPILE_DEFINITIONS(elmersolver PRIVATE HAVE_LINGLONGAMG=1)
++ENDIF()
++IF(WITH_XianzhiKrylov)
++  SET(XianzhiKrylov_ROOT "" CACHE PATH "XianzhiKrylov SDK root")
++  FIND_PATH(XianzhiKrylov_INCLUDE_DIR XianzhiKrylovAPI.h PATHS "${XianzhiKrylov_ROOT}/include" NO_DEFAULT_PATH REQUIRED)
++  FIND_LIBRARY(XianzhiKrylov_LIBRARY XianzhiKrylov PATHS "${XianzhiKrylov_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
++  TARGET_INCLUDE_DIRECTORIES(elmersolver PRIVATE "${XianzhiKrylov_INCLUDE_DIR}")
++  TARGET_LINK_LIBRARIES(elmersolver "${XianzhiKrylov_LIBRARY}")
++  TARGET_COMPILE_DEFINITIONS(elmersolver PRIVATE HAVE_XIANZHIKRYLOV=1)
++ENDIF()
+ SET_TARGET_PROPERTIES(mpi_stubs
+                       PROPERTIES LINKER_LANGUAGE Fortran)
+ SET_TARGET_PROPERTIES(elmersolver
+--- a/fem/src/DefUtils.F90
++++ b/fem/src/DefUtils.F90
+@@ -46,6 +46,7 @@
+ !> element procedures.  
+ !--------------------------------------------------------------------------------
+ MODULE DefUtils
++  USE ElmerCampaignObserve
+ 
+ #include "../config.h"
+ 
+@@ -3873,6 +3874,7 @@
+        Solver => CurrentModel % Solver
+      END IF
+ 
++     CALL ElmerCampaignBeginAssembly(Solver)
+      IF(.NOT. ASSOCIATED( Solver % Matrix ) ) THEN
+        CALL Fatal('DefaultInitialize','No matrix exists, cannot initialize!')
+      END IF     
+--- a/fem/src/ElmerSolver.F90
++++ b/fem/src/ElmerSolver.F90
+@@ -57,6 +57,9 @@
+    SUBROUTINE ElmerSolver(initialize, args, NoArgs)
+ !------------------------------------------------------------------------------
+ 
++#if defined(HAVE_LINGLONGAMG) || defined(HAVE_XIANZHIKRYLOV)
++     USE ElmerLinglongAMGXianzhiKrylov, ONLY: ElmerLinglongAMGXianzhiKrylovFinalize
++#endif
+      USE Lists
+      USE SParIterGlobals
+      USE ParallelUtils, ONLY : ParallelInit, ParallelFinalize 
+@@ -767,6 +770,9 @@
+        CALL Info('MAIN','Skipping freeing of the Model structure',Level=4)
+        RETURN
+      END IF
++#if defined(HAVE_LINGLONGAMG) || defined(HAVE_XIANZHIKRYLOV)
++      CALL ElmerLinglongAMGXianzhiKrylovFinalize()
++#endif
+      
+      IF ( Initialize <= 0 ) CALL FreeModel(CurrentModel)
+ 
+--- a/fem/src/IterSolve.F90
++++ b/fem/src/IterSolve.F90
+@@ -47,6 +47,7 @@
+ !> that come with the Elmer suite.
+ !------------------------------------------------------------------------------
+ MODULE IterSolve
++  USE ElmerCampaignObserve
+ 
+ !$ USE omp_lib ! conditionally, for the thread ids in the dot products below
+ 
+@@ -1106,6 +1107,7 @@
+       END IF
+ 
+       IF ( .NOT. ListGetLogical( Params, 'No Precondition Recompute',GotIt ) ) THEN
++        CALL ElmerCampaignPhase(5,1)
+         CALL ResetTimer("Prec-"//TRIM(str))
+ 
+         n = ListGetInteger( Params, 'Linear System Precondition Recompute', GotIt )
+@@ -1257,6 +1259,7 @@
+                   END DO
+ 
+                   CALL List_ToCRSMatrix(PrecMat)
++                  CALL ElmerCampaignNativePrepared()
+                   Condition = CRS_IncompleteLU(PrecMat,ILUn,Params)
+ 
+                   A % ILURows => PrecMat % IluRows
+@@ -1270,6 +1273,7 @@
+                   IF(.NOT.ASSOCIATED(A % ILUDiag,PrecMat % Diag)) DEALLOCATE(PrecMat % Diag)
+                   DEALLOCATE(PrecMat)
+                 ELSE
++                  CALL ElmerCampaignNativePrepared()
+                   Condition = CRS_IncompleteLU(A,ILUn,Params)
+                 END IF
+               CASE(PRECOND_ILUT)
+@@ -1277,11 +1281,13 @@
+               CASE(PRECOND_BILUn)
+                 Blocks = Solver % Variable % Dofs
+                 IF ( Blocks <= 1 ) THEN
++                  CALL ElmerCampaignNativePrepared()
+                   Condition = CRS_IncompleteLU(A,ILUn,Params)
+                 ELSE
+                   IF( .NOT. ASSOCIATED( A % ILUValues ) ) THEN
+                     Adiag => AllocateMatrix()
+                     CALL CRS_BlockDiagonal(A,Adiag,Blocks)
++                    CALL ElmerCampaignNativePrepared()
+                     Condition = CRS_IncompleteLU(Adiag,ILUn,Params)
+                     A % ILURows   => Adiag % ILURows
+                     A % ILUCols   => Adiag % ILUCols
+@@ -1292,6 +1298,7 @@
+                     END IF
+                     DEALLOCATE( Adiag )
+                   ELSE
++                    CALL ElmerCampaignNativePrepared()
+                     Condition = CRS_IncompleteLU(A,ILUn,Params)
+                   END IF
+                 END IF
+@@ -1313,7 +1320,8 @@
+             END IF
+           END IF
+         END IF
+-        CALL CheckTimer("Prec-"//TRIM(str),Level=8,Delete=.TRUE.)                  
++        CALL CheckTimer("Prec-"//TRIM(str),Level=8,Delete=.TRUE.)
++        CALL ElmerCampaignPhase(5,0)                  
+       END IF
+     END IF
+     
+@@ -1534,6 +1542,7 @@
+     END IF
+     FirstCall(stack_pos) = .TRUE.
+ 
++    CALL ElmerCampaignBackendX0(SIZE(x),x)
+     SaveGlobalM => GlobalMatrix
+     GlobalMatrix => A
+     
+@@ -1601,11 +1610,15 @@
+       END IF
+ 
+       IF (LeftOriented) THEN
++        CALL ElmerCampaignPhase(6,1)
+         CALL IterCall( iterProc, xC, bC, ipar, dpar, workC, &
+             mvProc, pcondProc, pconddProc, dotProc, normProc, stopcProc )
++        CALL ElmerCampaignPhase(6,0)
+       ELSE
++        CALL ElmerCampaignPhase(6,1)
+         CALL IterCall( iterProc, xC, bC, ipar, dpar, workC, &
+             mvProc, pconddProc, pcondProc, dotProc, normProc, stopcProc )
++        CALL ElmerCampaignPhase(6,0)
+       END IF
+ 
+       IF( ValsFreed ) THEN
+@@ -1626,14 +1639,19 @@
+       CALL Info('IterSolver','Calling real-valued iterative solver',Level=32)
+ 
+       IF (LeftOriented) THEN
++        CALL ElmerCampaignPhase(6,1)
+         CALL IterCall( iterProc, x, b, ipar, dpar, work, &
+-            mvProc, pcondProc, pconddProc, dotProc, normProc, stopcProc )          
++            mvProc, pcondProc, pconddProc, dotProc, normProc, stopcProc )
++        CALL ElmerCampaignPhase(6,0)          
+       ELSE
++        CALL ElmerCampaignPhase(6,1)
+         CALL IterCall( iterProc, x, b, ipar, dpar, work, &
+             mvProc, pconddProc, pcondProc, dotProc, normProc, stopcProc )
++        CALL ElmerCampaignPhase(6,0)
+       END IF
+     ENDIF
+ 
++    CALL ElmerCampaignStatus(HUTI_INFO,MERGE(1,0,HUTI_INFO==HUTI_CONVERGENCE),HUTI_ITERS)
+     GlobalMatrix => SaveGlobalM
+     
+     stack_pos=stack_pos-1
+@@ -1703,6 +1721,7 @@
+      END IF
+ 
+      IF(DoFatal) THEN
++       CALL ElmerCampaignAbortActive(TRIM(String)//C_NULL_CHAR)
+        CALL Fatal(Caller,'Numerical Error: '//TRIM(String))
+      ELSE
+        CALL Warn(Caller,'Numerical Error: '//TRIM(String))
+--- a/fem/src/IterativeMethods.F90
++++ b/fem/src/IterativeMethods.F90
+@@ -658,6 +658,7 @@
+       ALLOCATE( BestX(ndim))
+     END IF
+     
++    HUTI_ITERS=0
+     CALL RealBiCGStabl(ndim+nc, A,x,b, Rounds, MinTol, MaxTol, &
+          Converged, Diverged, Halted, OutputInterval, PolynomialDegree )
+ 
+@@ -820,6 +821,7 @@
+       rho0 = one
+ 
+       DO Round=1,MaxRounds
++        HUTI_ITERS=Round
+         !-------------------------
+         ! --- The BiCG part ---
+         !-------------------------
+@@ -1560,6 +1562,7 @@
+     Converged = .FALSE.
+     Diverged = .FALSE.
+     
++    HUTI_ITERS=0
+     CALL RealIDRS(ndim+nc, A,x,b, Rounds, MinTol, MaxTol, &
+          Converged, Diverged, OutputInterval, s )
+ 
+@@ -1786,6 +1789,7 @@
+ 
+           ! Check for convergence
+           iter = iter + 1
++          HUTI_ITERS=iter
+           IF (UseStopCFun) THEN
+             IF (Smoothing) THEN
+               errorind = stopcfun(x_s,b,r_s,ipar,dpar)
+@@ -1861,6 +1865,7 @@
+ 
+         ! Check for convergence
+         iter = iter + 1
++        HUTI_ITERS=iter
+         IF (UseStopCFun) THEN
+           IF (Smoothing) THEN
+             errorind = stopcfun(x_s,b,r_s,ipar,dpar)
+--- a/fem/src/MeshLoad.F90
++++ b/fem/src/MeshLoad.F90
+@@ -55,6 +55,7 @@
+      BoundariesOnly, NumProcs, MyPE, Def_Dofs, mySolver, &
+      LoadOnly ) RESULT( Mesh )
+    !------------------------------------------------------------------------------
++   USE ElmerCampaignObserve
+    USE PElementMaps, ONLY : GetRefPElementNodes
+ 
+    IMPLICIT NONE
+@@ -76,6 +77,7 @@
+    CHARACTER(:), ALLOCATABLE :: FileName
+    CHARACTER(*), PARAMETER :: Caller='LoadMesh'
+ 
++   CALL ElmerCampaignGlobalPhase(1,1)
+    Mesh => Null()
+    
+    n = LEN_TRIM(MeshNamePar)
+@@ -95,6 +97,7 @@
+      IF(.NOT. Found ) THEN
+        CALL Warn(Caller,'Requested mesh > '//MeshNamePar(1:n)//' < in partition '&
+            //I2S(MyPe)//' does not exist!')
++       CALL ElmerCampaignGlobalPhase(1,0)
+        RETURN
+      END IF
+      CALL Info(Caller,'Loading parallel mesh for '//I2S(Numprocs)//' partitions',Level=8)
+@@ -210,6 +213,7 @@
+      ! done only after the mesh has been extruded. 
+      IF( ListCheckPrefix( VList,'Extruded Mesh') ) THEN
+        CALL Info(Caller,'This mesh will be extruded, skipping finalization',Level=12)
++       CALL ElmerCampaignGlobalPhase(1,0)
+        RETURN
+      END IF
+    END IF
+@@ -220,6 +224,8 @@
+    
+    IF( Parallel ) CALL RadiationParallelMeshDistribute(Mesh, NumProcs)
+    
++   CALL ElmerCampaignGlobalPhase(1,0)
++
+  CONTAINS
+ 
+ 
+--- a/fem/src/SOLVER.KEYWORDS
++++ b/fem/src/SOLVER.KEYWORDS
+@@ -1437,6 +1437,12 @@
+ Solver:String:      'Linear System Iterative Method'
+ Solver:String:      'Linear System Preconditioning'
+ Solver:String:      'Linear System Solver'
++Solver:File:        'Linear System LinglongAMG Config File'
++Solver:Integer:     'Linear System LinglongAMG Device'
++Solver:Real:        'Linear System LinglongAMG Absolute Tolerance'
++Solver:File:        'Linear System XianzhiKrylov Config File'
++Solver:Integer:     'Linear System XianzhiKrylov Device'
++Solver:Real:        'Linear System XianzhiKrylov Absolute Tolerance'
+ Solver:String:      'Linear System Scaling Method'
+ Solver:String:      'MG Cluster Method' 
+ Solver:String:      'MG Lowest Linear Solver'
+--- a/fem/src/SolveCore.F90
++++ b/fem/src/SolveCore.F90
+@@ -1185,6 +1185,10 @@
+   RECURSIVE SUBROUTINE SolveLinearSystem( A, b, &
+        x, Norm, DOFs, Solver, BulkMatrix )
+ !------------------------------------------------------------------------------
++#if defined(HAVE_LINGLONGAMG) || defined(HAVE_XIANZHIKRYLOV)
++    USE ElmerLinglongAMGXianzhiKrylov, ONLY: ElmerLinglongAMGSolve, ElmerXianzhiKrylovSolve
++#endif
++    USE ElmerCampaignObserve
+     USE EigenSolve, ONLY : ScaleEigenVectors, ExpandEigenVectors
+     
+     REAL(KIND=dp) CONTIG :: b(:), x(:)
+@@ -1248,6 +1252,7 @@
+     END INTERFACE
+ !------------------------------------------------------------------------------
+ 
++    CALL ElmerCampaignBegin(A,b,x,Solver)
+     Params => Solver % Values
+      
+     IF( ListGetLogical( Params,'Linear System Skip Complex',GotIt ) ) THEN
+@@ -1335,6 +1340,7 @@
+ 
+          IF (BackRotation) CALL BackRotateNTSystem( x, Solver % Variable % Perm, DOFs )
+          Norm = ComputeNorm(Solver, n, x) 
++         CALL ElmerCampaignLinearEnd(x)
+          RETURN
+        END IF
+     END IF
+@@ -1375,6 +1381,7 @@
+     IF ( .NOT. ( RecursiveAnalysis .OR. ApplyLimiter .OR. SkipZeroRhs ) ) THEN
+       bnorm = SQRT(ParallelReduction(SUM(b(1:n)**2)))      
+       IF ( bnorm <= TINY( bnorm) ) THEN
++        CALL ElmerCampaignStatus(0,1,0)
+         CALL Info(Caller,'Solution trivially zero!',Level=5)
+         x = 0.0d0
+ 
+@@ -1388,11 +1395,15 @@
+         Solver % Variable % Norm = 0.0_dp
+         Solver % Variable % NonlinConverged = 1
+      
++        CALL ElmerCampaignLinearEnd(x)
+         RETURN
+       END IF
+     END IF
+ 
+-    IF ( Solver % MultiGridLevel == -1  ) RETURN
++    IF ( Solver % MultiGridLevel == -1  ) THEN
++      CALL ElmerCampaignLinearEnd(x)
++      RETURN
++    END IF
+     
+     ! Set the flags to false to allow recursive strategies for these analysis types, little dirty...
+     IF( RecursiveAnalysis ) THEN
+@@ -1496,6 +1507,7 @@
+     IF( RecursiveAnalysis ) THEN
+       IF( HarmonicAnalysis ) CALL ListAddLogical( Solver % Values,'Harmonic Analysis',.TRUE.)
+       IF( EigenAnalysis ) CALL ListAddLogical( Solver % Values,'Eigen Analysis',.TRUE.)
++      CALL ElmerCampaignLinearEnd(x)
+       RETURN
+     END IF
+ 
+@@ -1523,6 +1535,7 @@
+       Solver % Variable % Norm = 0.0_dp
+       Solver % Variable % NonlinConverged = 1
+ 
++      CALL ElmerCampaignLinearEnd(x)
+       RETURN
+     END IF
+ 
+@@ -1596,7 +1609,9 @@
+           END IF
+           CALL VankaCreate(A,Solver)
+         ELSE IF ( Prec=='circuit' ) THEN
+-          CALL CircuitPrecCreate(A,Solver)
++          CALL ElmerCampaignPhase(5,1)
++        CALL CircuitPrecCreate(A,Solver)
++        CALL ElmerCampaignPhase(5,0)
+ #if 0 
+           IF( ListGetLogical(Params,'Linear System Save', GotIt) ) THEN
+             IF( ASSOCIATED( A % CircuitMatrix ) ) THEN
+@@ -1640,6 +1655,7 @@
+     IF(ListGetLogical(Params, 'Linear System Use Rocalution', Found)) &
+       Method = 'rocalution'
+ 
++    CALL ElmerCampaignSetScaling(A,ScaleSystem)
+     NotParallel = .NOT. Parallel
+     IF ( Parallel ) THEN
+        IF ( A % ParallelInfo % NothingShared ) NotParallel = .TRUE.
+@@ -1654,6 +1670,14 @@
+       CASE('multigrid')
+         CALL MultiGridSolve( A, x, b, &
+             DOFs, Solver, Solver % MultiGridLevel )
++#ifdef HAVE_LINGLONGAMG
++      CASE('linglongamg')
++        CALL ElmerLinglongAMGSolve(A,x,b,Solver)
++#endif
++#ifdef HAVE_XIANZHIKRYLOV
++      CASE('xianzhikrylov')
++        CALL ElmerXianzhiKrylovSolve(A,x,b,Solver)
++#endif
+       CASE('iterative')
+         CALL IterSolver( A, x, b, Solver )
+       CASE('feti')
+@@ -1678,6 +1702,14 @@
+       CASE('multigrid')
+         CALL MultiGridSolve( A, x, b, &
+             DOFs, Solver, Solver % MultiGridLevel )
++#ifdef HAVE_LINGLONGAMG
++      CASE('linglongamg')
++        CALL ElmerLinglongAMGSolve(A,x,b,Solver)
++#endif
++#ifdef HAVE_XIANZHIKRYLOV
++      CASE('xianzhikrylov')
++        CALL ElmerXianzhiKrylovSolve(A,x,b,Solver)
++#endif
+       CASE('iterative')
+         CALL ParallelIter( A, A % ParallelInfo, DOFs, &
+             x, b, Solver, A % ParMatrix )
+@@ -1809,6 +1841,8 @@
+        END IF
+      END IF
+    END IF
++
++    CALL ElmerCampaignLinearEnd(x)
+ 
+  CONTAINS
+ 
+--- a/fem/src/SolveHypre.c
++++ b/fem/src/SolveHypre.c
+@@ -43,6 +43,7 @@
+ #include "../config.h"
+ 
+ #ifdef HAVE_HYPRE
++#include "ElmerCampaignObserve.h"
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -171,6 +172,7 @@
+ #if defined(HAVE_HYPRE_CUDA)
+    ElmerHypreBindDevice(comm);
+ #endif
++   ElmerCampaignPhase(2,1);
+    HYPRE_Init();
+ 
+    /* which process number am I? */
+@@ -471,6 +473,8 @@
+     !---------------------------------------  */  
+ 
+    
++   ElmerCampaignPhase(2,0);
++   ElmerCampaignPhase(1,1);
+    /* Create preconditioner for Krylov methods. */
+    /* Some methods may act as preconditioners and solvers and are also initialized here
+       and later changes the pointer to solvers. */
+@@ -720,7 +724,7 @@
+      if(verbosity >= 10) i=3;
+      HYPRE_GMRESSetPrintLevel(solver, i);   /* print solve info */
+      i = (verbosity > 6);
+-     HYPRE_GMRESSetLogging(solver, i);      /* needed to get run info later */
++     HYPRE_GMRESSetLogging(solver, 1);      /* needed to get run info later */
+ 
+      if( hypre_pre == 1){
+        HYPRE_GMRESSetPrecond(solver, (HYPRE_PtrToSolverFcn) HYPRE_BoomerAMGSolve,
+@@ -737,7 +741,11 @@
+      }
+        
+      if (myverb > 12 ) fprintf(stdout,"SolveHypre: Setting up GMRes linear system");
+-     HYPRE_ParCSRGMRESSetup(solver, parcsr_A, par_b, par_x);   
++     ElmerCampaignPhase(1,0);
++     ElmerCampaignPhase(5,1);
++     HYPRE_ParCSRGMRESSetup(solver, parcsr_A, par_b, par_x);
++     ElmerCampaignPhase(5,0);
++     ElmerCampaignReuse(1,-1,1);   
+ 
+      
+    } else if ( hypre_sol == 9) { /* FlexGMRes */
+@@ -1002,6 +1010,8 @@
+ 
+    for( i=0; i<local_size; i++ ) txvec[i] = rhsvec[i];
+    
++   ElmerCampaignBackendX0(local_size,xvec);
++   ElmerCampaignPhase(2,1);
+    HYPRE_IJVectorCreate(comm, ilower, iupper,&b);
+    HYPRE_IJVectorSetObjectType(b, HYPRE_PARCSR);
+    HYPRE_IJVectorInitialize(b);
+@@ -1024,6 +1034,7 @@
+    HYPRE_IJVectorAssemble(x);
+    HYPRE_IJVectorGetObject(x, (void **) &par_x);
+    
++   ElmerCampaignPhase(2,0);
+    /* Now setup and solve! */
+    if( hypre_sol == 1) {
+      if(myverb > 6) fprintf(stdout,"SolveHypre: Solving linear system with BoomerAMG (method %d)\n",Container->hypre_method);
+@@ -1068,7 +1079,12 @@
+    else if ( hypre_sol == 8) {
+      if(myverb > 6) fprintf(stdout,"SolveHypre: Solving linear system with GMRes (method %d)\n",Container->hypre_method);
+ //     HYPRE_GMRESSetMaxIter(solver, *Rounds); /* max GMRES iterations */
+-     HYPRE_ParCSRGMRESSolve(Container->solver, parcsr_A, par_b, par_x);
++     ElmerCampaignPhase(6,1);
++     int campaign_status=HYPRE_ParCSRGMRESSolve(Container->solver, parcsr_A, par_b, par_x);
++     ElmerCampaignPhase(6,0);
++     HYPRE_GMRESGetNumIterations(Container->solver, &num_iterations);
++     HYPRE_GMRESGetFinalRelativeResidualNorm(solver, &final_res_norm);
++     HYPRE_Int campaign_converged=0; HYPRE_GMRESGetConverged(solver,&campaign_converged); ElmerCampaignStatus(campaign_status,campaign_converged,num_iterations); ElmerCampaignLibraryResidual(NAN,NAN,final_res_norm);
+ 
+      if (myverb > 5 ) {
+        HYPRE_GMRESGetNumIterations(Container->solver, &num_iterations);
+--- a/fem/src/modules/StatElecSolve.F90
++++ b/fem/src/modules/StatElecSolve.F90
+@@ -227,6 +227,10 @@
+     CALL Info('StatElecSolver_init','Suppressing bandwidth optimization in Capacitance Matrix computation!')
+   END IF
+ 
++  ! Output control only: retain both constraint modes and CMatrix in memory.
++  IF( ListGetLogical(Params,'Suppress Capacitance Matrix File',Found) ) &
++      CALL ListRemove(Params,'Constraint Modes Matrix Filename')
++
+   CALL ListAddInteger( Params,'Time Derivative Order', 0 )
+   
+   CALL ListWarnUnsupportedKeyword('solver','adaptive mesh redinement',FatalFound=.TRUE.)

@@ -1,0 +1,25 @@
+{
+  "snapshot_date": "2026-12-02",
+  "description": "Latest restored two-ball source snapshot, including GPU BiCGStab zero-guess guard; shared integration also contains optional LinglongAMG support.",
+  "upstream_commit": "7a29c6258b6174c48c38778b7f8f14a7e53cbb8a",
+  "prepared_source_sha256": {
+    "fem/src/CMakeLists.txt": "06b5e2ccb8774db05c7a3d079d5e23a4c048013c3c63320354b49eb39da73197",
+    "fem/src/DefUtils.F90": "b88f0580904b2313c8c2a01ad896271119543ca278701f70c0384b9c08733be2",
+    "fem/src/ElmerSolver.F90": "8aeeb014843edd0afd0a7e402968bb0bb859bde0898b9a8805ff5fb7b32289dc",
+    "fem/src/IterSolve.F90": "2cc9904ec56cef018a6710949e71e8d2dc93c2958d2d4f5a0ad9884a61c26066",
+    "fem/src/IterativeMethods.F90": "51a0d5c0c700d11bc178f426e4b5dee76750948a746c2d306f7168f4aed9fc9f",
+    "fem/src/MeshLoad.F90": "1d351e0c29c0d7b0da300cbd6b5b23e1f1d2aed0b3b8cc2494b7dfc5dfaa2a83",
+    "fem/src/SOLVER.KEYWORDS": "2e5c3b8a160eb6bc91cbff9a2a8a316cbf7f69e851ec2b31cfb9123537411c72",
+    "fem/src/SolveCore.F90": "9f5c11f6d49ead321e128c880d773a0b6cb92dfc3125abd5df5ac88b7ba1da65",
+    "fem/src/SolveHypre.c": "80591d11ebf83f27ee224f48904f6a09af26c2e980f845704fdf10c3cd7592da",
+    "fem/src/modules/StatElecSolve.F90": "03ad9e9dfc7db885236a1885fb04d25ac4ff0ca81f56ebd6f0e91796cd1b0148",
+    "fem/src/ElmerCampaignObserve.F90": "77959c5f0ff175bf91ec86f857781222fe33d941ff051e5d1e397a0eb6db226d",
+    "fem/src/ElmerCampaignObserve.cpp": "d71c01e690b43fae6aa2ccfe3207110c9f8b412126fa290b62f683cb1dfb870a",
+    "fem/src/ElmerCampaignObserve.h": "a9a0096e4b2f8570ab6ac9bbb55934cd88d6b692f4edead07ce410cd8e0feeaf",
+    "fem/src/ElmerLinglongAMGXianzhiKrylov.F90": "7f861decd1bc0bd9c86db3dade977c48eefb81844d48c1b85bf7f1e8b0566416",
+    "fem/src/ElmerLinglongAMGXianzhiKrylov.cpp": "2bc405e9af34854d129f602832d488cf34b31569abad6a34301c75b7af783446",
+    "fem/src/ElmerLinglongAMGXianzhiKrylov.h": "c814a9e2199515948e724d634bdbed57ef6f99679e55cbce16bddab389d72ad5"
+  },
+  "required_sdk": "XianzhiKrylov 26.48 / CUDA 13.1 / ABI 3",
+  "sdk_library_sha256": "33b5b9345e5b280f8f53ae365182bd57c3e495f3e090d4528c15d2235356272e"
+}

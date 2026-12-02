@@ -1,0 +1,89 @@
+{
+  "electrostatic": {
+    "nodes": 414717,
+    "files": {
+      "mesh.boundary": {
+        "sha256": "17ff2f65f6f39fae7422e910b2382fce7638fcb4809a769727eec1f3d8aa4b04",
+        "bytes": 1987322
+      },
+      "mesh.elements": {
+        "sha256": "bf30d821c5d617252de397b43464f9c29be49367876e2897bed1c2f1ed0c4cf7",
+        "bytes": 26199216
+      },
+      "mesh.header": {
+        "sha256": "2fc8ad32eeddbeda6ab961cf35df0d6cbd725e4671b1bf629253dce97afc0291",
+        "bytes": 56
+      },
+      "mesh.nodes": {
+        "sha256": "1cda6fc6ed23bc37c98b2b389aefd4ce3d34d1bd94d1e0e8129477eb85af29c6",
+        "bytes": 20112736
+      }
+    }
+  },
+  "ice_refine2": {
+    "nodes": 1681,
+    "files": {
+      "mesh.boundary": {
+        "sha256": "ee47cff5a4a57cb4781be3a059469f55f6e5037b555c5a7b44c770fac6ba82ed",
+        "bytes": 3786
+      },
+      "mesh.elements": {
+        "sha256": "bba1ae4c504e09b7963efb7f2b3ce9bd13f5bd75605fca632c423b45d333f433",
+        "bytes": 44352
+      },
+      "mesh.header": {
+        "sha256": "dfbea99ffea2135d7b0db40077bad04db494cc515f75d4bfeb36084b16642ba9",
+        "bytes": 56
+      },
+      "mesh.nodes": {
+        "sha256": "535c4c6214e9c38c9115497235bded438fceeb946fbba49ce752b8ce7d710a62",
+        "bytes": 32103
+      }
+    },
+    "extruded_mesh_levels": 32,
+    "scalar_unknowns": 215168
+  },
+  "two_balls": {
+    "nodes": 2856769,
+    "files": {
+      "mesh.nodes": {
+        "bytes": 193149188,
+        "sha256": "19165b42314a09c8db74d55848d46c89b2826b965c15af4b84f8c1d8602fbba9"
+      },
+      "mesh.header": {
+        "bytes": 50,
+        "sha256": "3c9b7a49be60c30d3e9dd86c0313f37bc24ef6eba89bc074dd1ae8887ea51540"
+      },
+      "mesh.elements": {
+        "bytes": 798037695,
+        "sha256": "9d1ac26ca70deac49580a2f0f3d7614a052dde4458ee1a7f9a32f55b2445ec6c"
+      },
+      "mesh.boundary": {
+        "bytes": 5078031,
+        "sha256": "926fdd8f0bd57b2bafa4e42f3179526efee749fa8fa8fc1e916276a5cd667927"
+      }
+    },
+    "original_tutorial": {
+      "url": "https://www.nic.funet.fi/pub/sci/physics/elmer/doc/tutorials-GUI-files.tar.gz",
+      "archive_sha256": "f7098e7b2ee4436f9874369bc94f56c2721e7dab7cb2de5038df1e886e987a74",
+      "original_files": {
+        "mesh.nodes": {
+          "sha256": "7696ebbcc26b622077ee352c0a412d37f60134076de1725a0ccdbafdad7ffd0e",
+          "bytes": 1679266
+        },
+        "mesh.header": {
+          "sha256": "907d24abded6e7fc0ec3a5034b4d6f1b4e8afd58cda06ecaa4532d0fffb6613f",
+          "bytes": 44
+        },
+        "mesh.elements": {
+          "sha256": "cf3882691a18d65266f7ae220f861315e49b12777222c9608388d440204a495b",
+          "bytes": 10041825
+        },
+        "mesh.boundary": {
+          "sha256": "b592841b4326b62ab3e6ae217981f22f788bf9553033826a1dee17799f8b8455",
+          "bytes": 257992
+        }
+      }
+    }
+  }
+}

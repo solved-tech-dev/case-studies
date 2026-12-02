@@ -1,0 +1,71 @@
+{
+  "description": "Six latest server CPU/GPU configurations; changes are limited to portable paths and whitespace. The optional electrostatic ElmerNative-ILU1 variant changes only ILU0 to ILU1.",
+  "configurations": [
+    {
+      "case": "electrostatic",
+      "backend": "ElmerNative",
+      "server_sif_sha256": "de1cb665d28310477defb416ea1c839259622f3091ebd7c709e41f17839b4dc2",
+      "published_sif_sha256": "e3da2e7b9571e2e832f0d05f04155ac169646cf16c06ce964b8344e73b2af56d",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    },
+    {
+      "case": "electrostatic",
+      "backend": "XianzhiKrylov",
+      "server_sif_sha256": "8c8226ff5d518d8a74259977ab7958af4957cae59d53a823b7816779794da7fc",
+      "published_sif_sha256": "7367775f3f2deb28386920002e8505e24c9791a1678c94530ccf3a41fce68530",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    },
+    {
+      "case": "ice_refine2",
+      "backend": "ElmerNative",
+      "server_sif_sha256": "382a4f850d8c55e45051f33f9f4799205cdc85e8a8b37e56cb5f726793f7eb40",
+      "published_sif_sha256": "e25fb5ae37c999b25bd2ccf8492fa3e170705f6b7a80a90db4c82dbe6d6ca310",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    },
+    {
+      "case": "ice_refine2",
+      "backend": "XianzhiKrylov",
+      "server_sif_sha256": "17ae6d5dcdda78330d80fca0d1414c173166779ef5ebbf59a4553c71b097ad3d",
+      "published_sif_sha256": "5f531711884be93a0dbf4be34fb903cd11cf79bfdc0bd0a6561c65b340efb198",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    },
+    {
+      "case": "two_balls",
+      "backend": "ElmerNative",
+      "server_sif_sha256": "d720b5c2eaf862077037f92e5cab2e87d9fc4671b6a5f318205a8bec1b5af6b6",
+      "published_sif_sha256": "2cb393304ae49baec558b3612710a14715ec886762bdc6306455954ab99c5a0c",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    },
+    {
+      "case": "two_balls",
+      "backend": "XianzhiKrylov",
+      "server_sif_sha256": "1ad74d60d282c667bc5b4926e79d07fb5832788719c6061dc36f55b616e7edf1",
+      "published_sif_sha256": "e0811d11aaba32d265e1e91db0036ec18d64fedc228bc233d4feac0bf758cfa6",
+      "changes": [
+        "relative mesh directory",
+        "module names without fixed installation paths",
+        "whitespace normalization"
+      ]
+    }
+  ]
+}
