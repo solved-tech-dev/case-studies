@@ -1,0 +1,138 @@
+--- a/Sofa/Component/LinearSolver/Direct/CMakeLists.txt
++++ b/Sofa/Component/LinearSolver/Direct/CMakeLists.txt
+@@ -63,6 +63,7 @@
+ 
+ target_link_libraries(${PROJECT_NAME} PUBLIC Sofa.Simulation.Core Sofa.Component.LinearSolver.Iterative Sofa.Component.LinearSolver.Ordering)
+ target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)
++target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_DL_LIBS})
+ 
+ sofa_create_package_with_targets(
+     PACKAGE_NAME ${PROJECT_NAME}
+--- a/Sofa/Component/LinearSolver/Direct/src/sofa/component/linearsolver/direct/EigenDirectSparseSolver.h
++++ b/Sofa/Component/LinearSolver/Direct/src/sofa/component/linearsolver/direct/EigenDirectSparseSolver.h
+@@ -54,7 +54,7 @@
+     SOFA_ABSTRACT_CLASS(SOFA_TEMPLATE2(EigenDirectSparseSolver, TBlockType, EigenSolverFactory),
+         SOFA_TEMPLATE(ordering::OrderingMethodAccessor, SOFA_TEMPLATE2(sofa::component::linearsolver::MatrixLinearSolver, Matrix, Vector)));
+ 
+-    ~EigenDirectSparseSolver() override = default;
++    ~EigenDirectSparseSolver() override;
+ 
+     void init() override;
+     void reinit() override;
+@@ -82,6 +82,10 @@
+     typename sofa::linearalgebra::CompressedRowSparseMatrix<Real>::VecIndex MfilteredrowBegin;
+     typename sofa::linearalgebra::CompressedRowSparseMatrix<Real>::VecIndex MfilteredcolsIndex;
+ 
++    // Opt-in experimental direct solver bridge. The default Eigen path is unchanged.
++    void* m_campaignLibrary = nullptr;
++    void* m_campaignSolver = nullptr;
++
+     static constexpr unsigned int s_defaultOrderingMethod { 1 };
+ };
+ 
+--- a/Sofa/Component/LinearSolver/Direct/src/sofa/component/linearsolver/direct/EigenDirectSparseSolver.inl
++++ b/Sofa/Component/LinearSolver/Direct/src/sofa/component/linearsolver/direct/EigenDirectSparseSolver.inl
+@@ -24,9 +24,26 @@
+ #include <sofa/core/ComponentLibrary.h>
+ 
+ #include <sofa/helper/ScopedAdvancedTimer.h>
++#include <cstdlib>
++#include <dlfcn.h>
++#include <limits>
++#include <vector>
+ 
+ namespace sofa::component::linearsolver::direct
+ {
++template <class TBlockType, class EigenSolver>
++EigenDirectSparseSolver<TBlockType, EigenSolver>::~EigenDirectSparseSolver()
++{
++    if (m_campaignSolver && m_campaignLibrary)
++    {
++        using Destroy = void (*)(void*);
++        if (auto destroy = reinterpret_cast<Destroy>(dlsym(m_campaignLibrary, "campaign_direct_destroy")))
++            destroy(m_campaignSolver);
++    }
++    if (m_campaignLibrary)
++        dlclose(m_campaignLibrary);
++}
++
+ template <class TBlockType, class EigenSolver>
+ void EigenDirectSparseSolver<TBlockType, EigenSolver>
+     ::init()
+@@ -55,6 +72,30 @@
+ 
+     EigenVectorXdMap xMap(x.ptr(), x.size());
+     EigenVectorXdMap bMap(b.ptr(), b.size());
++
++    if (m_campaignSolver)
++    {
++        using Solve = int (*)(void*, const double*, double*);
++        auto solve = reinterpret_cast<Solve>(dlsym(m_campaignLibrary, "campaign_direct_solve"));
++        if (!solve)
++        {
++            msg_error() << "Direct solver bridge has no solve entry point";
++            this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
++            return;
++        }
++        std::vector<double> rhs(b.size()), solution(x.size());
++        for (std::size_t i = 0; i < rhs.size(); ++i)
++            rhs[i] = static_cast<double>(b[i]);
++        const int status = solve(m_campaignSolver, rhs.data(), solution.data());
++        if (status != 0)
++        {
++            this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
++            return;
++        }
++        for (std::size_t i = 0; i < solution.size(); ++i)
++            x[i] = static_cast<Real>(solution[i]);
++        return;
++    }
+ 
+     m_solver->solve(bMap, xMap);
+ }
+@@ -82,6 +123,45 @@
+             << " row offsets (" << Mfiltered.rows() + 1 << " expected)"
+             << ": it likely contains entries outside its bounds.";
+         this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
++        return;
++    }
++
++    const char* campaignBackend = std::getenv("SOFA_DIRECT4_BACKEND");
++    if (campaignBackend && *campaignBackend)
++    {
++        using Create = void* (*)(void*, int, int, const int*, const int*, const double*, const char*);
++        if (!m_campaignLibrary)
++            m_campaignLibrary = dlopen(std::getenv("SOFA_NATIVE_BRIDGE"), RTLD_NOW | RTLD_LOCAL);
++        auto create = m_campaignLibrary
++            ? reinterpret_cast<Create>(dlsym(m_campaignLibrary, "campaign_direct_create")) : nullptr;
++        if (!create)
++        {
++            msg_error() << "Direct solver bridge could not be opened: " << dlerror();
++            this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
++            return;
++        }
++        const std::size_t n = static_cast<std::size_t>(Mfiltered.rows());
++        const std::size_t nnz = Mfiltered.colsValue.size();
++        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()) ||
++            nnz > static_cast<std::size_t>(std::numeric_limits<int>::max()))
++        {
++            msg_error() << "Direct solver bridge requires 32-bit CSR indices";
++            this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
++            return;
++        }
++        std::vector<int> rowptr(n + 1), colidx(nnz);
++        std::vector<double> values(nnz);
++        for (std::size_t i = 0; i <= n; ++i)
++            rowptr[i] = static_cast<int>(Mfiltered.rowBegin[i]);
++        for (std::size_t i = 0; i < nnz; ++i)
++        {
++            colidx[i] = static_cast<int>(Mfiltered.colsIndex[i]);
++            values[i] = static_cast<double>(Mfiltered.colsValue[i]);
++        }
++        m_campaignSolver = create(m_campaignSolver, static_cast<int>(n), static_cast<int>(nnz),
++                                  rowptr.data(), colidx.data(), values.data(), campaignBackend);
++        if (!m_campaignSolver)
++            this->d_componentState.setValue(sofa::core::objectmodel::ComponentState::Invalid);
+         return;
+     }
+ 

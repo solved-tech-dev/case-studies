@@ -1,0 +1,5 @@
+/build/
+/vendor/
+*.so
+*.key
+.DS_Store
