@@ -1,0 +1,9 @@
+/work/
+/build/
+/runs/
+__pycache__/
+*.pyc
+*.so
+*.so.*
+*.a
+*.key

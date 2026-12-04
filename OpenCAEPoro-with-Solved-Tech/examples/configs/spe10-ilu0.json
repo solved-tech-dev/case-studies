@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "matrix_format": "bsr",
+  "block_size": 3,
+  "required_route_id": 103,
+  "solver": {
+    "method": "fgmres",
+    "preconditioner": "ilu0",
+    "level": 0,
+    "max_iterations": 3000,
+    "restart": 30,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 0,
+    "initial_guess": "zero"
+  }
+}
