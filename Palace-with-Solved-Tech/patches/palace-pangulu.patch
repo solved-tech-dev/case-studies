@@ -1,0 +1,193 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f2e81b9..6f076d9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -26,6 +26,7 @@ set(PALACE_WITH_CUDA OFF CACHE BOOL "Use CUDA for NVIDIA GPU support")
+ set(PALACE_WITH_HIP OFF CACHE BOOL "Use HIP for AMD or NVIDIA GPU support")
+ 
+ set(PALACE_BUILD_EXTERNAL_DEPS ON CACHE BOOL "Build external third-party dependency libraries")
++option(PALACE_WITH_PANGULU "Enable the single-GPU PanguLU direct solver" OFF)
+ set(PALACE_WITH_SUPERLU ON CACHE BOOL "Build with SuperLU_DIST sparse direct solver")
+ set(PALACE_WITH_STRUMPACK OFF CACHE BOOL "Build with STRUMPACK sparse direct solver")
+ set(PALACE_WITH_MUMPS OFF CACHE BOOL "Build with MUMPS sparse direct solver")
+diff --git a/cmake/ExternalPalace.cmake b/cmake/ExternalPalace.cmake
+index 7cfd9f1..2b046cc 100644
+--- a/cmake/ExternalPalace.cmake
++++ b/cmake/ExternalPalace.cmake
+@@ -26,6 +26,7 @@ set(PALACE_OPTIONS ${PALACE_SUPERBUILD_DEFAULT_ARGS})
+ list(APPEND PALACE_OPTIONS
+   "-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
+   "-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}"
++  "-DPALACE_WITH_PANGULU=${PALACE_WITH_PANGULU}"
+   "-DPALACE_WITH_OPENMP=${PALACE_WITH_OPENMP}"
+   "-DPALACE_WITH_SLEPC=${PALACE_WITH_SLEPC}"
+   "-DPALACE_WITH_ARPACK=${PALACE_WITH_ARPACK}"
+diff --git a/palace/CMakeLists.txt b/palace/CMakeLists.txt
+index b03dcfc..557219c 100644
+--- a/palace/CMakeLists.txt
++++ b/palace/CMakeLists.txt
+@@ -345,6 +345,15 @@ endif()
+ # Add library target
+ set(LIB_TARGET_NAME libpalace)
+ add_library(${LIB_TARGET_NAME} "")
++if(PALACE_WITH_PANGULU)
++  find_path(PANGULU_INCLUDE_DIR pangulu.h HINTS "$ENV{PANGULU_ROOT}/include" REQUIRED)
++  find_library(PANGULU_LIBRARY pangulu HINTS "$ENV{PANGULU_ROOT}/lib" REQUIRED)
++  find_path(PANGULU_CUDA_INCLUDE cuda_runtime_api.h HINTS "$ENV{CUDA_HOME}/include" REQUIRED)
++  find_library(PANGULU_CUDART cudart HINTS "$ENV{CUDA_HOME}/lib64" "$ENV{CUDA_HOME}/lib" REQUIRED)
++  target_compile_definitions(${LIB_TARGET_NAME} PRIVATE PALACE_WITH_PANGULU)
++  target_include_directories(${LIB_TARGET_NAME} PRIVATE ${PANGULU_INCLUDE_DIR} ${PANGULU_CUDA_INCLUDE})
++  target_link_libraries(${LIB_TARGET_NAME} PUBLIC ${PANGULU_LIBRARY} ${PANGULU_CUDART})
++endif()
+ target_include_directories(${LIB_TARGET_NAME} PUBLIC ${CMAKE_SOURCE_DIR})
+ target_include_directories(${LIB_TARGET_NAME} PUBLIC ${CMAKE_BINARY_DIR}/generated)
+ 
+diff --git a/palace/linalg/ksp.cpp b/palace/linalg/ksp.cpp
+index ff41466..3f9fd7b 100644
+--- a/palace/linalg/ksp.cpp
++++ b/palace/linalg/ksp.cpp
+@@ -7,6 +7,9 @@
+ #include <mfem.hpp>
+ #include "fem/fespace.hpp"
+ #include "linalg/amg.hpp"
++#ifdef PALACE_WITH_PANGULU
++#include "linalg/pangulu.hpp"
++#endif
+ #include "linalg/ams.hpp"
+ #include "linalg/complexcoarse.hpp"
+ #include "linalg/cudss.hpp"
+@@ -39,6 +42,13 @@ ConfigureKrylovSolver(const config::LinearSolverData &linear, int verbose, MPI_C
+   const int print = verbose;
+   switch (type)
+   {
++    case KrylovSolver::PANGULU:
++#ifdef PALACE_WITH_PANGULU
++      ksp = std::make_unique<PanguLUSolver<OperType>>(comm, print);
++#else
++      MFEM_ABORT("Rebuild with PALACE_WITH_PANGULU=ON to select PanguLU");
++#endif
++      break;
+     case KrylovSolver::CG:
+       ksp = std::make_unique<CgSolver<OperType>>(comm, print);
+       break;
+@@ -394,6 +404,7 @@ BaseKspSolver<OperType>::BaseKspSolver(const config::LinearSolverData &linear,
+                                        FiniteElementSpaceHierarchy *aux_fespaces)
+   : BaseKspSolver(ConfigureKrylovSolver<OperType>(linear, verbose,
+                                                   fespaces.GetFinestFESpace().GetComm()),
++                  linear.krylov_solver == KrylovSolver::PANGULU ? nullptr :
+                   ConfigurePreconditionerSolver<OperType>(
+                       linear, pc_mat_sym, verbose, fespaces.GetFinestFESpace().GetComm(),
+                       fespaces, aux_fespaces))
+diff --git a/palace/linalg/operator.hpp b/palace/linalg/operator.hpp
+index 4f4cc21..e304e24 100644
+--- a/palace/linalg/operator.hpp
++++ b/palace/linalg/operator.hpp
+@@ -191,6 +191,8 @@ public:
+     AddOperator(B);
+   }
+ 
++  const auto &GetTerms() const { return ops; }
++
+   void AddOperator(const OperType &op, ScalarType a = ScalarType{1.0})
+   {
+     MFEM_VERIFY(op.Height() == this->Height() && op.Width() == this->Width(),
+diff --git a/palace/linalg/rap.cpp b/palace/linalg/rap.cpp
+index ede3fbb..4d3e253 100644
+--- a/palace/linalg/rap.cpp
++++ b/palace/linalg/rap.cpp
+@@ -22,6 +22,41 @@ void AddToAssembled(std::unique_ptr<mfem::HypreParMatrix> &A, const mfem::HypreP
+   hypre_CSRMatrixReorder(hypre_ParCSRMatrixDiag((hypre_ParCSRMatrix *)*A));
+ }
+ 
++// Assemble a local weighted sum before applying the parallel maps and boundary
++// elimination. Driven problems supply the real and imaginary parts in this form.
++std::unique_ptr<hypre::HypreCSRMatrix> AssembleLocal(const Operator &op, bool skip_zeros,
++                                                      bool use_R)
++{
++  if (const auto *ceed_op = dynamic_cast<const ceed::Operator *>(&op))
++  {
++    return BilinearForm::FullAssemble(*ceed_op, skip_zeros, use_R);
++  }
++  if (const auto *csr = dynamic_cast<const hypre::HypreCSRMatrix *>(&op))
++  {
++    return std::make_unique<hypre::HypreCSRMatrix>(
++        hypre_CSRMatrixClone(*const_cast<hypre::HypreCSRMatrix *>(csr), 1));
++  }
++  const auto *sum = dynamic_cast<const SumOperator *>(&op);
++  MFEM_VERIFY(sum, "Unable to assemble this local operator as a sparse matrix");
++  std::unique_ptr<hypre::HypreCSRMatrix> result;
++  for (const auto &[term, weight] : sum->GetTerms())
++  {
++    auto part = AssembleLocal(*term, skip_zeros, use_R);
++    if (!result)
++    {
++      hypre_CSRMatrixScale(*part, weight);
++      result = std::move(part);
++    }
++    else
++    {
++      result = std::make_unique<hypre::HypreCSRMatrix>(
++          hypre_CSRMatrixAdd(1.0, *result, weight, *part));
++    }
++  }
++  return result ? std::move(result)
++                : std::make_unique<hypre::HypreCSRMatrix>(op.Height(), op.Width(), 0);
++}
++
+ }  // namespace
+ 
+ ParOperator::ParOperator(std::unique_ptr<Operator> &&dA, const Operator *pA,
+@@ -124,11 +159,7 @@ mfem::HypreParMatrix &ParOperator::ParallelAssemble(bool skip_zeros) const
+   std::unique_ptr<hypre::HypreCSRMatrix> data_sA;
+   if (!sA)
+   {
+-    const auto *cA = dynamic_cast<const ceed::Operator *>(A);
+-    MFEM_VERIFY(cA,
+-                "ParOperator::ParallelAssemble requires A as an hypre::HypreCSRMatrix or "
+-                "ceed::Operator!");
+-    data_sA = BilinearForm::FullAssemble(*cA, skip_zeros, use_R);
++    data_sA = AssembleLocal(*A, skip_zeros, use_R);
+     sA = data_sA.get();
+   }
+ 
+diff --git a/palace/utils/enum_string.cpp b/palace/utils/enum_string.cpp
+index 72b91b3..18143c2 100644
+--- a/palace/utils/enum_string.cpp
++++ b/palace/utils/enum_string.cpp
+@@ -103,6 +103,7 @@ PALACE_ENUM_STRING_DEFINE(LinearSolver, {{LinearSolver::DEFAULT, "Default"},
+ 
+ PALACE_ENUM_STRING_DEFINE(KrylovSolver, {{KrylovSolver::DEFAULT, "Default"},
+                                          {KrylovSolver::CG, "CG"},
++                                         {KrylovSolver::PANGULU, "PanguLU"},
+                                          {KrylovSolver::MINRES, "MINRES"},
+                                          {KrylovSolver::GMRES, "GMRES"},
+                                          {KrylovSolver::FGMRES, "FGMRES"},
+diff --git a/palace/utils/labels.hpp b/palace/utils/labels.hpp
+index 92a0399..e4167ef 100644
+--- a/palace/utils/labels.hpp
++++ b/palace/utils/labels.hpp
+@@ -136,7 +136,8 @@ enum class KrylovSolver : char
+   MINRES,
+   GMRES,
+   FGMRES,
+-  BICGSTAB
++  BICGSTAB,
++  PANGULU
+ };
+ 
+ // Method of coarsening for p-multigrid.
+diff --git a/scripts/schema/config-schema.json b/scripts/schema/config-schema.json
+index e48541f..1dcead4 100644
+--- a/scripts/schema/config-schema.json
++++ b/scripts/schema/config-schema.json
+@@ -2512,6 +2512,10 @@
+           "const": "FGMRES",
+           "description": "Use flexible GMRES."
+         },
++        {
++          "const": "PanguLU",
++          "description": "Factor the assembled system directly with PanguLU on one GPU and one MPI rank."
++        },
+         {
+           "const": "BiCGSTAB",
+           "description": "Use BiCGSTAB."

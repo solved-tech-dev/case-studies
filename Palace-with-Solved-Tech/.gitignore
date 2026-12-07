@@ -1,0 +1,6 @@
+/build/
+/build-preinstalled/
+/install/
+/runs/
+.DS_Store
+/vendor/

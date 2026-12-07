@@ -1,0 +1,68 @@
+{
+  "Problem": {
+    "Type": "Driven",
+    "Verbose": 2,
+    "Output": "postpro/driven"
+  },
+  "Model": {
+    "Mesh": "mesh/cavity2d.msh",
+    "L0": 1.0,
+    "Refinement": {
+      "UniformLevels": 3
+    }
+  },
+  "Domains": {
+    "Materials": [
+      {
+        "Attributes": [
+          1
+        ],
+        "Permeability": 1.0,
+        "Permittivity": 1.0
+      }
+    ]
+  },
+  "Boundaries": {
+    "PEC": {
+      "Attributes": [
+        3
+      ]
+    },
+    "LumpedPort": [
+      {
+        "Index": 1,
+        "R": 50.0,
+        "Excitation": true,
+        "Elements": [
+          {
+            "Attributes": [
+              2
+            ],
+            "Direction": "+X"
+          }
+        ]
+      }
+    ]
+  },
+  "Solver": {
+    "Order": 2,
+    "Device": "CPU",
+    "Driven": {
+      "Samples": [
+        {
+          "Type": "Point",
+          "Freq": [
+            0.1
+          ]
+        }
+      ]
+    },
+    "Linear": {
+      "Type": "Default",
+      "KSPType": "PanguLU",
+      "Tol": 1e-10,
+      "MaxIts": 200,
+      "MGMaxLevels": 1
+    }
+  }
+}
