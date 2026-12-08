@@ -1,0 +1,312 @@
+--- a/examples/step-29/step-29.cc
++++ b/examples/step-29/step-29.cc
+@@ -20,6 +20,8 @@
+ 
+ // The following header files have all been discussed before:
+ 
++#include "pangulu_solver.h"
++
+ #include <deal.II/base/quadrature_lib.h>
+ #include <deal.II/base/function.h>
+ 
+@@ -49,13 +51,6 @@
+ // ParameterHandler class that we will use to read our parameters from a
+ // configuration file:
+ #include <deal.II/base/parameter_handler.h>
+-
+-// For solving the linear system, we'll use the sparse LU-decomposition
+-// provided by UMFPACK (see the SparseDirectUMFPACK class), for which the
+-// following header file is needed.  Note that in order to compile this
+-// tutorial program, the deal.II-library needs to be built with UMFPACK
+-// support, which is enabled by default:
+-#include <deal.II/lac/sparse_direct.h>
+ 
+ // The FESystem class allows us to stack several FE-objects to one compound,
+ // vector-valued finite element field. The necessary declarations for this
+@@ -729,44 +724,11 @@
+     std::cout << "done (" << timer.cpu_time() << "s)" << std::endl;
+   }
+ 
+-
+-
+-  // @sect4{<code>UltrasoundProblem::solve</code>}
+-
+-  // As already mentioned in the introduction, the system matrix is neither
+-  // symmetric nor definite, and so it is not quite obvious how to come up
+-  // with an iterative solver and a preconditioner that do a good job on this
+-  // matrix. (For more on this topic, see also the
+-  // <a href="#extensions">Possibilities for extensions</a> section below.)
+-  // We chose instead to go a different way and solve the linear
+-  // system with the sparse LU decomposition provided by UMFPACK. This is
+-  // often a good first choice for 2d problems and works reasonably well even
+-  // for moderately large numbers of DoFs.  The deal.II interface to UMFPACK
+-  // is implemented in the SparseDirectUMFPACK class, which is very easy to
+-  // use and allows us to solve our linear system with just 3 lines of code.
+-  //
+-  // Note again that for compiling this example program, you need to have the
+-  // deal.II library built with UMFPACK support.
++  // Solve the assembled tutorial system using the shared PanguLU adapter.
+   template <int dim>
+   void UltrasoundProblem<dim>::solve()
+   {
+-    std::cout << "Solving linear system... ";
+-    Timer timer;
+-
+-    // The code to solve the linear system is short: First, we allocate an
+-    // object of the right type. The following call to
+-    // SparseDirectUMFPACK::solve() takes as argument the matrix to decompose,
+-    // and a vector that upon input equals the right hand side of the linear
+-    // system to be solved, and upon output contains the solution of the linear
+-    // system. To satisfy this input/output requirement, we first assign the
+-    // right hand side vector to the `solution` variable.
+-    SparseDirectUMFPACK A_direct;
+-
+-    solution = system_rhs;
+-    A_direct.solve(system_matrix, solution);
+-
+-    timer.stop();
+-    std::cout << "done (" << timer.cpu_time() << "s)" << std::endl;
++    solved_tech::solve(system_matrix, system_rhs, solution);
+   }
+ 
+ 
+--- a/examples/step-8/step-8.cc
++++ b/examples/step-8/step-8.cc
+@@ -18,6 +18,8 @@
+ 
+ // As usual, the first few include files are already known, so we will not
+ // comment on them further.
++#include "pangulu_solver.h"
++
+ #include <deal.II/base/quadrature_lib.h>
+ #include <deal.II/base/function.h>
+ #include <deal.II/base/tensor.h>
+@@ -26,13 +28,12 @@
+ #include <deal.II/lac/full_matrix.h>
+ #include <deal.II/lac/sparse_matrix.h>
+ #include <deal.II/lac/dynamic_sparsity_pattern.h>
+-#include <deal.II/lac/solver_cg.h>
+-#include <deal.II/lac/precondition.h>
++
++
+ #include <deal.II/lac/affine_constraints.h>
+ 
+ #include <deal.II/grid/tria.h>
+ #include <deal.II/grid/grid_generator.h>
+-#include <deal.II/grid/grid_refinement.h>
+ 
+ #include <deal.II/dofs/dof_handler.h>
+ #include <deal.II/dofs/dof_tools.h>
+@@ -41,7 +42,6 @@
+ 
+ #include <deal.II/numerics/vector_tools.h>
+ #include <deal.II/numerics/data_out.h>
+-#include <deal.II/numerics/error_estimator.h>
+ 
+ // In this example, we need vector-valued finite elements. The support for
+ // these can be found in the following include file:
+@@ -85,7 +85,6 @@
+     void setup_system();
+     void assemble_system();
+     void solve();
+-    void refine_grid();
+     void output_results(const unsigned int cycle) const;
+ 
+     Triangulation<dim> triangulation;
+@@ -427,58 +426,12 @@
+       }
+   }
+ 
+-
+-
+-  // @sect4{ElasticProblem::solve}
+-
+-  // The solver does not care about where the system of equations comes from, as
+-  // long as it is positive definite and symmetric (which are the
+-  // requirements for the use of the CG solver), which the system indeed
+-  // is. Therefore, we need not change anything.
++  // Solve the assembled tutorial system using the shared PanguLU adapter.
+   template <int dim>
+   void ElasticProblem<dim>::solve()
+   {
+-    SolverControl            solver_control(1000, 1e-6 * system_rhs.l2_norm());
+-    SolverCG<Vector<double>> cg(solver_control);
+-
+-    PreconditionSSOR<SparseMatrix<double>> preconditioner;
+-    preconditioner.initialize(system_matrix, 1.2);
+-
+-    cg.solve(system_matrix, solution, system_rhs, preconditioner);
+-
++    solved_tech::solve(system_matrix, system_rhs, solution);
+     constraints.distribute(solution);
+-  }
+-
+-
+-  // @sect4{ElasticProblem::refine_grid}
+-
+-  // The function that does the refinement of the grid is the same as in the
+-  // step-6 example. The quadrature formula is adapted to the linear elements
+-  // again. Note that the error estimator by default adds up the estimated
+-  // obtained from all components of the finite element solution, i.e., it
+-  // uses the displacement in all directions with the same weight. If we would
+-  // like the grid to be adapted to the x-displacement only, we could pass the
+-  // function an additional parameter which tells it to do so and do not
+-  // consider the displacements in all other directions for the error
+-  // indicators. However, for the current problem, it seems appropriate to
+-  // consider all displacement components with equal weight.
+-  template <int dim>
+-  void ElasticProblem<dim>::refine_grid()
+-  {
+-    Vector<float> estimated_error_per_cell(triangulation.n_active_cells());
+-
+-    KellyErrorEstimator<dim>::estimate(dof_handler,
+-                                       QGauss<dim - 1>(fe.degree + 1),
+-                                       {},
+-                                       solution,
+-                                       estimated_error_per_cell);
+-
+-    GridRefinement::refine_and_coarsen_fixed_number(triangulation,
+-                                                    estimated_error_per_cell,
+-                                                    0.3,
+-                                                    0.03);
+-
+-    triangulation.execute_coarsening_and_refinement();
+   }
+ 
+ 
+@@ -552,77 +505,24 @@
+     data_out.add_data_vector(solution, solution_names);
+     data_out.build_patches();
+ 
+-    std::ofstream output("solution-" + std::to_string(cycle) + ".vtk");
+-    data_out.write_vtk(output);
++    std::ofstream output("solution-" + std::to_string(cycle) + ".vtu");
++    data_out.write_vtu(output);
+   }
+ 
+ 
+ 
+-  // @sect4{ElasticProblem::run}
+-
+-  // The <code>run</code> function does the same things as in step-6, for
+-  // example. This time, we use the square [-1,1]^d as domain, and we refine
+-  // it globally four times before starting the first iteration.
+-  //
+-  // The reason for refining is a bit accidental: we use the QGauss
+-  // quadrature formula with two points in each direction for integration of the
+-  // right hand side; that means that there are four quadrature points on each
+-  // cell (in 2d). If we only refine the initial grid once globally, then there
+-  // will be only four quadrature points in each direction on the
+-  // domain. However, the right hand side function was chosen to be rather
+-  // localized and in that case, by pure chance, it happens that all quadrature
+-  // points lie at points where the right hand side function is zero (in
+-  // mathematical terms, the quadrature points happen to be at points outside
+-  // the <i>support</i> of the right hand side function). The right hand side
+-  // vector computed with quadrature will then contain only zeroes (even though
+-  // it would of course be nonzero if we had computed the right hand side vector
+-  // exactly using the integral) and the solution of the system of
+-  // equations is the zero vector, i.e., a finite element function that is zero
+-  // everywhere. In a sense, we
+-  // should not be surprised that this is happening since we have chosen
+-  // an initial grid that is totally unsuitable for the problem at hand.
+-  //
+-  // The unfortunate thing is that if the discrete solution is constant, then
+-  // the error indicators computed by the KellyErrorEstimator class are zero
+-  // for each cell as well, and the call to
+-  // Triangulation::refine_and_coarsen_fixed_number() will not flag any cells
+-  // for refinement (why should it if the indicated error is zero for each
+-  // cell?). The grid in the next iteration will therefore consist of four
+-  // cells only as well, and the same problem occurs again.
+-  //
+-  // The conclusion needs to be: while of course we will not choose the
+-  // initial grid to be well-suited for the accurate solution of the problem,
+-  // we must at least choose it such that it has the chance to capture the
+-  // important features of the solution. In this case, it needs to be able to
+-  // see the right hand side. Thus, we refine globally four times. (Any larger
+-  // number of global refinement steps would of course also work.)
++  // Single uniform mesh used for the published case.
+   template <int dim>
+   void ElasticProblem<dim>::run()
+   {
+-    for (unsigned int cycle = 0; cycle < 8; ++cycle)
+-      {
+-        std::cout << "Cycle " << cycle << ':' << std::endl;
+-
+-        if (cycle == 0)
+-          {
+-            GridGenerator::hyper_cube(triangulation, -1, 1);
+-            triangulation.refine_global(4);
+-          }
+-        else
+-          refine_grid();
+-
+-        std::cout << "   Number of active cells:       "
+-                  << triangulation.n_active_cells() << std::endl;
+-
+-        setup_system();
+-
+-        std::cout << "   Number of degrees of freedom: " << dof_handler.n_dofs()
+-                  << std::endl;
+-
+-        assemble_system();
+-        solve();
+-        output_results(cycle);
+-      }
++    GridGenerator::subdivided_hyper_cube(triangulation, 22, -1, 1);
++    triangulation.refine_global(5);
++    setup_system();
++    std::cout << "Cells: " << triangulation.n_active_cells()
++              << ", unknowns: " << dof_handler.n_dofs() << std::endl;
++    assemble_system();
++    solve();
++    output_results(0);
+   }
+ } // namespace Step8
+ 
+--- a/examples/step-81/step-81.cc
++++ b/examples/step-81/step-81.cc
+@@ -23,6 +23,8 @@
+ // that resolves the sign conflict issues that arise from parametrization
+ // (for details we refer to the documentation of the FE_NedelecSZ element).
+ 
++#include "pangulu_solver.h"
++
+ #include <deal.II/base/function.h>
+ #include <deal.II/base/parameter_acceptor.h>
+ #include <deal.II/base/quadrature_lib.h>
+@@ -49,7 +51,7 @@
+ #include <deal.II/lac/full_matrix.h>
+ #include <deal.II/lac/precondition.h>
+ #include <deal.II/lac/solver_cg.h>
+-#include <deal.II/lac/sparse_direct.h>
++
+ #include <deal.II/lac/sparse_ilu.h>
+ #include <deal.II/lac/sparse_matrix.h>
+ #include <deal.II/lac/vector.h>
+@@ -832,13 +834,11 @@
+       }
+   }
+ 
+-  // We use a direct solver from the SparseDirectUMFPACK to solve the system
++  // Solve the assembled tutorial system using the shared PanguLU adapter.
+   template <int dim>
+   void Maxwell<dim>::solve()
+   {
+-    SparseDirectUMFPACK A_direct;
+-    A_direct.initialize(system_matrix);
+-    A_direct.vmult(solution, system_rhs);
++    solved_tech::solve(system_matrix, system_rhs, solution);
+   }
+ 
+   // The output is written into a vtk file with 4 components
+@@ -850,8 +850,8 @@
+     data_out.add_data_vector(solution,
+                              {"real_Ex", "real_Ey", "imag_Ex", "imag_Ey"});
+     data_out.build_patches();
+-    std::ofstream output("solution.vtk");
+-    data_out.write_vtk(output);
++    std::ofstream output("solution.vtu");
++    data_out.write_vtu(output);
+   }
+ 
+ 

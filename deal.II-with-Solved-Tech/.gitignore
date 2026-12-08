@@ -1,0 +1,6 @@
+/build/
+/build-dealii/
+/install-dealii/
+/runs/
+/vendor/dealii-9.6.2/
+/vendor/*.tar.gz
