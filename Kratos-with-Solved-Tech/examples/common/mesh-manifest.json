@@ -1,0 +1,20 @@
+{
+  "basic_conv_diffusion_test": {
+    "source_file": "examples/common/basic_conv_diffusion_test.mdpa",
+    "source_sha256": "441ffab3cfee76a48c47cef888e53e2f6a7ed2f3f4e4c1f7e63802911a5049a2",
+    "levels": 7,
+    "refined_sha256": "0db59a760a8bfce8b64be9cee2bb658a99f3d0fa7e90814e43e98d135e1356b7",
+    "nodes": 410881,
+    "elements": 819200,
+    "conditions": 0
+  },
+  "source_test": {
+    "source_file": "examples/common/source_test.mdpa",
+    "source_sha256": "1e761bd55c87c405cadb45606d73102f2fc94e2889f8cdbf4c336ac9ac2e6a67",
+    "levels": 8,
+    "refined_sha256": "1e78f8613577bf97e552e6c5cbb877b471615fcf7067be0dc64f092effc5703b",
+    "nodes": 658177,
+    "elements": 1310720,
+    "conditions": 5632
+  }
+}

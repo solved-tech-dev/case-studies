@@ -1,0 +1,15 @@
+{
+  "id": "source_term_convection",
+  "name": "热源矩形对流主导",
+  "steps": 1,
+  "mesh": "source_test",
+  "model_part": "ThermalModelPart",
+  "upstream_parameters": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/SourceTermTest/SourceTermTestProjectParameters.json",
+  "upstream_parameters_sha256": "7609231d4c44ffd035675140fa559db69252bbc450e6481f18e77dcbf22acaa3",
+  "source_term_test": {
+    "T_xmin": 0.0,
+    "T_xmax": 0.0,
+    "ux": 2.0,
+    "source": 0.2
+  }
+}

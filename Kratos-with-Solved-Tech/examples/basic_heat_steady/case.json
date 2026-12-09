@@ -1,0 +1,9 @@
+{
+  "id": "basic_heat_steady",
+  "name": "稳态热扩散与体热源",
+  "steps": 1,
+  "mesh": "basic_conv_diffusion_test",
+  "model_part": "Thermic",
+  "upstream_parameters": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/basic_conv_diffusion_test/basic_diffusion_test_stationary_parameters.json",
+  "upstream_parameters_sha256": "8e6ae51b7e69f33a533892bccd59c085ace4dc4065ba6e5b35563b280e1d6b0f"
+}
