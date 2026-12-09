@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/KratosMultiphysics/Kratos",
+  "version": "v10.4.4",
+  "commit": "4f78f8a4a9dc3d92d5e1405ed3e7d10d05ec5b32",
+  "archive_url": "https://codeload.github.com/KratosMultiphysics/Kratos/tar.gz/refs/tags/v10.4.4",
+  "archive_sha256": "e0084dfd0807ba40c2ff1e1edc122335bab5f46efc2d40c423897adaf8c8a036",
+  "input_parameters": [
+    {
+      "url": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/basic_conv_diffusion_test/basic_diffusion_test_stationary_parameters.json",
+      "sha256": "8e6ae51b7e69f33a533892bccd59c085ace4dc4065ba6e5b35563b280e1d6b0f"
+    },
+    {
+      "url": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/basic_conv_diffusion_test/basic_conv_diffusion_test_transient_parameters.json",
+      "sha256": "10563c075df912ffcf8fd4a101578198028f3a90b71a9e72f208301f6dfe8e5a"
+    },
+    {
+      "url": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/SourceTermTest/SourceTermTestProjectParameters.json",
+      "sha256": "7609231d4c44ffd035675140fa559db69252bbc450e6481f18e77dcbf22acaa3"
+    }
+  ],
+  "bundled_upstream_files": {
+    "examples/common/basic_conv_diffusion_test.mdpa": "441ffab3cfee76a48c47cef888e53e2f6a7ed2f3f4e4c1f7e63802911a5049a2",
+    "examples/common/source_test.mdpa": "1e761bd55c87c405cadb45606d73102f2fc94e2889f8cdbf4c336ac9ac2e6a67",
+    "examples/common/source_term_test.py": "b10b982fdb01fce0b70a53ea6c913383aa0d041232b2ccc933660571d8b5269c",
+    "licenses/Kratos-LICENSE.txt": "e520ff62b6d69cfa07da0015d3d1da7f8f07a784cde495e5469d4b4784d3861f"
+  },
+  "adapter_basis_sha256": "d3f6a956da3def61c62e60e3b71119223a08c8f0b97584b8eb6cb0292c009f34",
+  "sdk": "LinglongAMG 26.49"
+}

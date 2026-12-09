@@ -1,0 +1,14 @@
+{
+  "solver_type": "amgcl",
+  "preconditioner_type": "amg",
+  "krylov_type": "gmres",
+  "smoother_type": "ilu0",
+  "coarsening_type": "aggregation",
+  "tolerance": 1e-08,
+  "max_iteration": 1000,
+  "gmres_krylov_space_dimension": 50,
+  "verbosity": 0,
+  "scaling": false,
+  "provide_coordinates": false,
+  "use_block_matrices_if_possible": false
+}

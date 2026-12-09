@@ -1,0 +1,9 @@
+{
+  "id": "basic_transport_bdf",
+  "name": "瞬态隐式对流扩散",
+  "steps": 5,
+  "mesh": "basic_conv_diffusion_test",
+  "model_part": "Thermic",
+  "upstream_parameters": "https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/ConvectionDiffusionApplication/tests/basic_conv_diffusion_test/basic_conv_diffusion_test_transient_parameters.json",
+  "upstream_parameters_sha256": "10563c075df912ffcf8fd4a101578198028f3a90b71a9e72f208301f6dfe8e5a"
+}
