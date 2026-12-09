@@ -1,0 +1,84 @@
+# coding=utf-8
+# --------------------------------------------------------------------
+# Copyright (C) 1991 - 2025 - EDF R&D - www.code-aster.org
+# This file is part of code_aster.
+#
+# code_aster is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# code_aster is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with code_aster.  If not, see <http://www.gnu.org/licenses/>.
+# --------------------------------------------------------------------
+
+DEBUT(CODE="OUI", DEBUG=_F(SDVERI="OUI"))
+
+raw = LIRE_MAILLAGE(FORMAT="ASTER")
+MAIL = CREA_MAILLAGE(MAILLAGE=raw, RAFFINEMENT=_F(TOUT="OUI", NIVEAU=6))
+
+#
+# DEFINITION DES GROUPES DE NOEUDS
+MAIL = MODI_MAILLAGE(reuse=MAIL, MAILLAGE=MAIL, ORIE_PEAU=_F(GROUP_MA_PEAU="BORD_CH"))
+MAIL = DEFI_GROUP(
+    reuse=MAIL,
+    MAILLAGE=MAIL,
+    CREA_GROUP_NO=(_F(GROUP_MA="ENCAST"), _F(GROUP_MA="BORD_CH")),
+)
+
+#
+# DEFINITION DU MODELE
+MODELE = AFFE_MODELE(
+    MAILLAGE=MAIL, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="C_PLAN")
+)
+
+#
+# DEFINITION DU MATERIAU
+ACIER = DEFI_MATERIAU(ELAS=_F(E=3.0e10, NU=0.25))
+
+#
+# ATTRIBUTION DU MATERIAU
+CHMAT = AFFE_MATERIAU(MAILLAGE=MAIL, AFFE=_F(TOUT="OUI", MATER=ACIER))
+
+#
+# DEFINITION DES CONDITIONS AUX LIMITES ET CHARGEMENTS
+CLIM = AFFE_CHAR_CINE(MODELE=MODELE, MECA_IMPO=_F(GROUP_NO="ENCAST", DX=0.0, DY=0.0))
+
+FONCT = DEFI_FONCTION(
+    NOM_PARA="Y",
+    VALE=(-0.006, 0.0, -0.003, 3.750e6, 0.0, 5.000e6, 0.003, 3.750e6, 0.006, 0.0),
+)
+
+CHARGT = AFFE_CHAR_MECA_F(MODELE=MODELE, PRES_REP=_F(GROUP_MA="BORD_CH", CISA_2D=FONCT))
+
+#
+# RESOLUTION
+DEF = MECA_STATIQUE(
+    SOLVEUR=_F(METHODE="MUMPS"),
+    MODELE=MODELE,
+    CHAM_MATER=CHMAT,
+    EXCIT=(_F(CHARGE=CHARGT), _F(CHARGE=CLIM)),
+)
+
+#
+# RECUPERATION DU CHAMP DE DEPLACEMENTS
+U = CREA_CHAMP(
+    OPERATION="EXTR",
+    TYPE_CHAM="NOEU_DEPL_R",
+    NOM_CHAM="DEPL",
+    RESULTAT=DEF,
+    NUME_ORDRE=1,
+)
+
+#
+
+dy, _ = U.getValuesWithDescription("DY", ["N33"])
+print("TIP_DY", dy, flush=True)
+assert len(dy) == 1 and abs(dy[0] / 3.41e-4 - 1) < 0.023
+IMPR_RESU(FORMAT="MED", UNITE=80, RESU=_F(RESULTAT=DEF, NOM_CHAM=("DEPL",)))
+FIN()

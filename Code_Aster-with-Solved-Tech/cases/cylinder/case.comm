@@ -1,0 +1,30 @@
+DEBUT()
+mail = LIRE_MAILLAGE(FORMAT="ASTER")
+mode = AFFE_MODELE(
+    MAILLAGE=mail, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="D_PLAN")
+)
+steel = DEFI_MATERIAU(ELAS=_F(E=100.0, NU=0.3))
+mat = AFFE_MATERIAU(MAILLAGE=mail, AFFE=_F(TOUT="OUI", MATER=steel))
+bc = AFFE_CHAR_CINE(
+    MODELE=mode, MECA_IMPO=(_F(GROUP_MA="TOP", DX=0.0), _F(GROUP_MA="BOTTOM", DY=0.0))
+)
+load = AFFE_CHAR_MECA(MODELE=mode, PRES_REP=_F(GROUP_MA="INNER", PRES=1.0))
+res = MECA_STATIQUE(
+    MODELE=mode,
+    CHAM_MATER=mat,
+    EXCIT=(_F(CHARGE=bc), _F(CHARGE=load)),
+    SOLVEUR=_F(METHODE="MUMPS"),
+)
+fld = CREA_CHAMP(
+    OPERATION="EXTR",
+    TYPE_CHAM="NOEU_DEPL_R",
+    RESULTAT=res,
+    NOM_CHAM="DEPL",
+    NUME_ORDRE=1,
+)
+dx, _ = fld.getValuesWithDescription("DX", ["TIP"])
+expected = (1.3 / 100.0) * ((1.0 - 0.6) * 2.0 / 3.0 + (4.0 / 3.0) / 2.0)
+print("RADIAL_OUTER", dx, expected, flush=True)
+assert len(dx) == 1 and abs(dx[0] / expected - 1) < 1.0e-4
+IMPR_RESU(FORMAT="MED", UNITE=80, RESU=_F(RESULTAT=res, NOM_CHAM=("DEPL",)))
+FIN()

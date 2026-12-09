@@ -1,0 +1,1 @@
+完整包在 `codeaster-17.5.0/` 提供 Code_Aster 上游源码。轻量包可运行 `scripts/prepare-source.sh` 下载并校验同一版源码，也可把已下载的官方归档路径作为第一个参数传入。版本来自 [Code_Aster 源码仓库的固定提交](https://gitlab.com/codeaster/src/-/tree/5d2a06d2a4afe589468f96617080e7aabac3e4f2)。

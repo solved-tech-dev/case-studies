@@ -1,0 +1,92 @@
+# coding=utf-8
+# --------------------------------------------------------------------
+# Copyright (C) 1991 - 2025 - EDF R&D - www.code-aster.org
+# This file is part of code_aster.
+#
+# code_aster is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# code_aster is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with code_aster.  If not, see <http://www.gnu.org/licenses/>.
+# --------------------------------------------------------------------
+
+# DATE      : 30/04/2015
+# AUTEUR : Francis LEBOUVIER (DeltaCAD)
+#
+# MODELISATION : C_PLAN
+# MAILLE              : QUAD4
+# ------------------------------------------------------------------
+
+DEBUT(CODE="OUI", ERREUR=_F(ALARME="EXCEPTION"), DEBUG=_F(SDVERI="OUI"))
+
+
+base = LIRE_MAILLAGE(FORMAT="MED")
+ma = CREA_MAILLAGE(MAILLAGE=base, RAFFINEMENT=_F(TOUT="OUI", NIVEAU=6))
+
+# Uniform refinement divides straight chords of the original circular opening.
+# Restore its radius at the boundary and taper the correction in the first rings.
+import numpy as np
+
+coord = ma.getCoordinates()
+xy = coord.toNumpy()[:, :2]
+r = np.linalg.norm(xy, axis=1)
+keep = r < 20.0
+xy0 = xy[keep]
+angles = np.arctan2(xy0[:, 1], xy0[:, 0])
+dtheta = np.pi / 40
+span = np.clip(np.floor(angles / dtheta), 0, 19)
+chord_radius = 10 * np.cos(dtheta / 2) / np.cos(angles - (span + 0.5) * dtheta)
+u = np.clip((20 - r[keep]) / (20 - chord_radius), 0, 1)
+delta = (10 - chord_radius) * u**2 * (3 - 2 * u)
+xy[keep] = xy0 * (1 + delta / r[keep])[:, None]
+# Move the remote plate boundaries outward to reduce finite-width effects
+# relative to the analytical infinite-plate reference. Keep the near-hole mesh.
+rr = np.linalg.norm(xy, axis=1)
+blend = np.clip((rr - 20.0) / 65.0, 0.0, 1.0)
+xy[:] *= (1.0 + blend * blend * (3.0 - 2.0 * blend))[:, None]
+del rr, blend
+del xy, xy0, coord, r, keep, angles, span, chord_radius, u, delta
+
+ma = MODI_MAILLAGE(reuse=ma, MAILLAGE=ma, ORIE_PEAU=_F(GROUP_MA_PEAU="CD"))
+
+mod = AFFE_MODELE(
+    MAILLAGE=ma, AFFE=_F(TOUT="OUI", PHENOMENE="MECANIQUE", MODELISATION="C_PLAN")
+)
+
+mater = DEFI_MATERIAU(ELAS=_F(E=3.0e4, NU=0.25))
+
+chmat = AFFE_MATERIAU(MODELE=mod, AFFE=_F(TOUT="OUI", MATER=mater))
+
+bc = AFFE_CHAR_CINE(
+    MODELE=mod, MECA_IMPO=(_F(GROUP_MA="AB", DY=0.0), _F(GROUP_MA="DE", DX=0.0))
+)
+load = AFFE_CHAR_MECA(MODELE=mod, FORCE_CONTOUR=_F(GROUP_MA="CD", FY=2.5))
+RESU = MECA_STATIQUE(
+    MODELE=mod,
+    CHAM_MATER=chmat,
+    EXCIT=(_F(CHARGE=bc), _F(CHARGE=load)),
+    OPTION="SANS",
+    SOLVEUR=_F(METHODE="MUMPS"),
+)
+RESU = CALC_CHAMP(reuse=RESU, RESULTAT=RESU, CONTRAINTE="SIGM_NOEU")
+
+stress = CREA_CHAMP(
+    OPERATION="EXTR",
+    TYPE_CHAM="NOEU_SIEF_R",
+    RESULTAT=RESU,
+    NOM_CHAM="SIGM_NOEU",
+    NUME_ORDRE=1,
+)
+for group, component, ref in [("A", "SIYY", 7.5), ("E", "SIXX", -2.5)]:
+    val, _ = stress.getValuesWithDescription(component, [group])
+    print("STRESS_CHECK", group, component, val, ref, flush=True)
+    assert len(val) == 1 and abs(val[0] / ref - 1) < (0.015 if group == "A" else 0.025)
+IMPR_RESU(FORMAT="MED", UNITE=80, RESU=_F(RESULTAT=RESU, NOM_CHAM=("SIGM_NOEU",)))
+FIN()
