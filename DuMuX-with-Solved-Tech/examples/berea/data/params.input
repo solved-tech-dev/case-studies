@@ -1,0 +1,19 @@
+[Grid]
+Image = berea.raw
+UpperRight = 0.95 0.95 0.95
+Cells = 100 100 100
+
+[Problem]
+Direction = 0
+Name = porous
+DiffusionCoefficientSolid = 1
+DiffusionCoefficientVoid = 1e-6
+EnableGravity = false
+
+[LinearSolver]
+ResidualReduction = 1e-6
+Restart = 30
+MaxIterations = 250
+
+[Assembly.NumericDifference]
+BaseEpsilon = 1.0
