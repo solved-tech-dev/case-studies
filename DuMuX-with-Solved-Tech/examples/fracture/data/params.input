@@ -1,0 +1,40 @@
+[FacetCoupling]
+UseInteriorDirichletBCs = false
+
+[Problem]
+Name = 1p_tensorial
+EnableGravity = false
+DeltaP = 1
+
+[L2Norm]
+IntegrationOrder = 0
+OutputFile = tmp
+
+[Bulk]
+Problem.Name = 1p_tensorial_bulk
+SpatialParams.Permeability = 1
+SpatialParams.PermeabilityAnisotropyRatio = 5
+SpatialParams.PermeabilityAngle = 0.7853981633974483
+
+[LowDim]
+Problem.Name = 1p_tensorial_lowdim
+Problem.ExtrusionFactor = 0.001
+SpatialParams.Permeability = 0.01
+
+[Assembly]
+NumericDifference.BaseEpsilon = 1
+
+[Component]
+LiquidDensity = 1.0
+LiquidKinematicViscosity = 1.0
+
+[Grid]
+Positions0 = -0.5 0.5
+Cells0 = 1000
+Positions1 = -0.5 -0.25 -0.0005 0.0005 0.25 0.5
+Cells1 = 250 250 5 250 250
+
+[LinearSolver]
+Restart = 30
+MaxIterations = 250
+ResidualReduction = 1e-6
