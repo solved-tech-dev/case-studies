@@ -1,0 +1,13 @@
+{
+  "problem": "electroplating",
+  "input": "input",
+  "aprepro": false,
+  "subdivisions": 11,
+  "ordering": "ND-L1",
+  "files": {
+    "input": "604e0153fb4347ee699f9385a5814cc8da7f7c741a7574a9dea5029079a9d15e",
+    "electrolyte.mat": "70b4dd86f14669076f931edf6f915f9e2d89f0d24b47e8a53c8f4f1262f8297c",
+    "plating.exoII": "07757f90de55c0bacf46a81c2c9e62120d54c438cf7cec4cd6ceeafa81f94899"
+  },
+  "source": "90474e77"
+}

@@ -1,0 +1,15 @@
+{
+  "problem": "film_cast_ucm",
+  "input": "ve.input",
+  "aprepro": true,
+  "subdivisions": 7,
+  "ordering": "ND-L1",
+  "files": {
+    "ve.input": "9220411cd04073c018d8dad30aca5c820e406943a085b15b6e66e4667de7727f",
+    "ve.mat": "af8bde1110a87fafde25ab2361a42bdb34e9592f789201ebaca256a574912fef",
+    "properties.aprepro": "8db42e855484d12d4e77ca052aa1071df4e71d900d14ef9f8d904eb11df6009f",
+    "mesh.exoII": "080be868014131b6ef64425fb016e4efdc5be7dbb489bc78f5f40cb3321afd63",
+    "mesh.g": "968877aa3d812b192e902b5da4f984f51d16d138dd44cb99d57d48d3e29a19a2"
+  },
+  "source": "709cfe59"
+}

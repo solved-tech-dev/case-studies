@@ -1,0 +1,16 @@
+{
+  "problem": "def_roll_TALE_U",
+  "input": "roll_input_U",
+  "aprepro": true,
+  "subdivisions": 21,
+  "ordering": "ND-L0",
+  "files": {
+    "roll_input_U": "dc4f386bfcceb1f9483a5e70f1f2bbe50bb6e4cccccf3bd132d1da8f584142a9",
+    "roll.fas": "a79a50d84b0ee44e98559fca7f5529dfd518c841551e628ae07c9fc5c90eb976",
+    "lower_roll.mat": "746363383ba6bfed3590a668372369bbe323d8848ebb52b038b5ba8ead3350df",
+    "liquid.mat": "e099de24321fd0e00ecf080000120ef69cedbad381350e5d59e9abd28d23d4a5",
+    "roll.exoII": "9f2288f3e5a70d9512583fc740414dfe0b41cb1a457cf6c92f29b9af64a2795d",
+    "contin.dat": "97b27489df59e88de39f8a5223d9db8bf15dd04eaa9d7d323cfddc59f67d8428"
+  },
+  "source": "90474e77"
+}

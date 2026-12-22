@@ -1,0 +1,21 @@
+--- a/src/sl_umf.c
++++ b/src/sl_umf.c
+@@ -64,6 +64,7 @@
+ */
+ 
+ #include <stdio.h>
++#include "export_csr.h"
+ 
+ #ifdef GOMA_ENABLE_UMFPACK
+ #include <umfpack.h>
+@@ -273,6 +274,10 @@
+         exit(0);
+       }
+ 
++      if (getenv("GOMA_EXPORT_FIRST")) {
++        export_first_csr(ums->n, k, ums->atp, ums->ati, ums->atx, b);
++      }
++
+       /* transpose matrix */
+       err = umfpack_di_transpose(ums->n, ums->n, ums->atp, ums->ati, ums->atx, (int *)NULL,
+                                  (int *)NULL, ums->ap, ums->ai, ums->ax);

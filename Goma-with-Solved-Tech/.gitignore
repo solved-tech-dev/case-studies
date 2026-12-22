@@ -1,0 +1,12 @@
+/build/
+/runs/
+/vendor/goma-*.tar.gz
+/vendor/problems/
+__pycache__/
+*.pyc
+.DS_Store
+*.key
+*.license
+*.f64
+system.bin
+*.log
