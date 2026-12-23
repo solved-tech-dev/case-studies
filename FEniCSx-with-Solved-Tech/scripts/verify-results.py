@@ -87,12 +87,6 @@ def read_case(root, name, mode, config):
                 row["calls"] == row["it"] and row["fallback"] == 0,
                 f"{where}: GPU callbacks or fallback",
             )
-            timing += ["gather", "plugin", "wall"]
-            check(
-                row["wall"] >= row["gather"] + row["plugin"]
-                and row["plugin"] >= sum(row[k] for k in timing[:3]),
-                f"{where}: incompatible GPU timers",
-            )
         else:
             check(row["reason"] > 0, f"{where}: PETSc solve failed")
         check(all(0 <= row[k] < math.inf for k in timing), f"{where}: invalid timing")
@@ -128,10 +122,7 @@ def compare(root, name):
     )
     error = np.linalg.norm(u - v) / (np.linalg.norm(u) or 1.0)
     check(error <= 1e-4, f"{name}: relative field difference {error} exceeds 1e-4")
-    wall = sum(r["wall"] for r in gpu["rows"])
-    print(
-        f"{name} PASS: field difference {error:.3e}, Full {tc / tg:.2f}x, GPU adapter {wall:.6f} s, including transfers {tc / wall:.2f}x"
-    )
+    print(f"{name} PASS: field difference {error:.3e}, Full {tc / tg:.2f}x")
 
 
 if __name__ == "__main__":

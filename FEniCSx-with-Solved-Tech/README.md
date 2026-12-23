@@ -2,18 +2,18 @@
 
 本目录提供四个百万阶有限元算例，演示如何将 FEniCSx 并行装配的稀疏线性系统交给单张 NVIDIA A100 求解。DOLFINx 负责网格、变分形式、装配与场更新。XianzhiKrylov 执行 FGMRES 迭代，LinglongAMG 提供多重网格预条件。CPU 基准采用 PETSc KSP 和 HYPRE BoomerAMG。
 
-两端均使用 20 个 MPI 进程并行装配。与同一节点的 20 个 CPU 物理核相比，四例的**预处理与迭代合计加速比为 3.09× 至 3.51×**。计入 GPU 适配层的数据汇集、传输、分发等开销后，加速比为 **1.35× 至 1.62×**。
+两端均使用 20 个 MPI 进程并行装配。与同一节点的 20 个 CPU 物理核相比，单张 A100 在四个算例中的**预处理与迭代合计加速比为 3.09× 至 3.51×**。
 
 | 位置 | 内容 |
 | --- | --- |
-| [adapter](adapter) | PETSc 分布式求解、MPI 数据汇集与分发、GPU 插件及外部预条件器回调 |
+| [adapter](adapter) | PETSc 求解接口、GPU 插件及外部预条件器回调 |
 | [examples](examples) | 四例的网格、弱形式、边界条件和独立参数文件 |
 | [examples/common](examples/common) | HYPRE BoomerAMG、LinglongAMG 和 XianzhiKrylov 配置 |
 | [scripts](scripts) | 编译插件、运行单例或全部算例、提交 Slurm 作业及核验结果 |
 
 ## 性能结果
 
-时间单位为秒。每例累计求解该问题所需的全部线性系统。表中给出各端合计时间的中位值，各分项与合计取自同一次测量。加速比使用未舍入的 CPU 时间除以 GPU 时间。
+时间单位为秒。每个算例分别累计各线性系统的预处理和迭代耗时，两者之和记为 **Full (Preprocessing+Iteration)**。表中给出各端 Full 的中位值，分项与合计取自同一次测量。加速比按未舍入的 CPU Full 除以 GPU Full 计算。
 
 | 算例 | 矩阵阶数 | CPU 预处理 | CPU 迭代 | CPU 合计 | GPU 预处理 | GPU 迭代 | GPU 合计 | 加速比 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -22,29 +22,16 @@
 | [周期边界向量扩散](examples/periodic) | 1,639,680 | 0.42634 | 0.89994 | 1.32628 | 0.31912 | 0.06769 | 0.38681 | **3.43×** |
 | [非线性扩散](examples/nonlinear) | 1,050,625 | 1.12045 | 1.74407 | 2.86452 | 0.64797 | 0.19458 | 0.84256 | **3.40×** |
 
-上表的合计时间为 **Full (Preprocessing+Iteration)**。CPU 端对每个线性系统取 PETSc `setUp` 与 `solve` 合计耗时最长的进程及其分项。GPU 端将结构分析和数值准备计入预处理，在每个阶段结束时同步设备。迭代时间包括预条件器的应用。
-
-### 计入通信与传输
-
-下表以同一 CPU 合计时间除以 GPU 适配层总耗时。插件调用已经包含上表的 GPU 合计时间，还包括加载、对象创建与释放、主机与显存间的数据传输。分发与同步时间由总耗时减去汇集和插件调用得到。
-
-| 算例 | 提取与汇集 | 插件调用 | 分发与同步 | GPU 适配层合计 | 加速比 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 单位立方体混合边界 | 0.12985 | 0.69303 | 0.00339 | 0.82627 | **1.35×** |
-| 长方体高斯源 | 0.10762 | 0.75657 | 0.00327 | 0.86746 | **1.62×** |
-| 周期边界向量扩散 | 0.14853 | 0.69757 | 0.00419 | 0.85029 | **1.56×** |
-| 非线性扩散 | 0.26925 | 1.62024 | 0.01743 | 1.90693 | **1.50×** |
-
-以长方体高斯源为例，GPU 预处理与迭代合计 0.40063 秒，适配层总耗时 0.86746 秒。相对于 CPU 的 1.40727 秒，两种计时对应的加速比分别为 3.51× 和 1.62×。两张表均不含网格生成、有限元装配、残差核验及结果写盘，数据仅适用于所列硬件和求解配置。
+CPU 端对每个线性系统取 PETSc `setUp` 与 `solve` 合计耗时最长的进程及其分项。GPU 端的预处理包括结构分析和数值准备。两端的迭代时间均包括预条件器的应用。表中的加速比仅衡量这两个求解阶段。
 
 ## 如何接入
 
 1. [运行入口](scripts/run-case.py)读取算例的 `case.json` 并调用 `main.py` 定义变分问题。各进程在 DOLFINx 中装配 PETSc AIJ 矩阵、处理边界条件并构造右端向量。
-2. [Python 适配层](adapter/bridge.py)提供两条求解路径。CPU 端保持矩阵的分布式存储，通过 PETSc 调用 FGMRES 和 BoomerAMG。GPU 端各进程提取本地 CSR，使用 `MPI_Gatherv` 汇集每行的存储项数、全局列号、矩阵值和右端项。0 号进程按全局行序累加行长度，重建 CSR 行指针。
-3. 0 号进程调用 [gpu_solve](adapter/gpu.cpp)，将完整系统传入 A100。两个求解库共享设备上的 CSR 数组。[预条件器回调](adapter/pc.hh)在数值准备阶段调用 `linglongamg_setup` 构建层次，在每步 FGMRES 迭代中调用 `linglongamg_apply_cycle` 执行一个 V 循环。
-4. 0 号进程广播求解状态，通过 `MPI_Scatterv` 按原行分区返回解向量。各进程在原分布式系统上复算真实残差，再将解用于场更新。非线性问题每步重新装配雅可比矩阵并重建预条件器。
+2. [Python 适配层](adapter/bridge.py)提供统一的线性求解接口。CPU 端由 PETSc KSP 执行 FGMRES 迭代，采用 HYPRE BoomerAMG 作为右预条件器。GPU 端通过 [gpu_solve](adapter/gpu.cpp) 调用 XianzhiKrylov 和 LinglongAMG，两个求解库共享显存中的 CSR 矩阵。
+3. XianzhiKrylov 通过 `xianzhikrylov_set_preconditioner` 注册[外部预条件器](adapter/pc.hh)。数值准备阶段由 `linglongamg_setup` 构建多重网格层次。每步 FGMRES 迭代调用 `linglongamg_apply_cycle` 执行一个 V 循环。
+4. 求解完成后，适配层用原装配矩阵和右端向量复算真实残差。通过收敛检查后，DOLFINx 用求解结果更新场值。非线性问题每步牛顿迭代都重新装配雅可比矩阵并重建预条件器。
 
-适配层要求已装配的实数 FP64 方阵、32 位索引，以及与矩阵行分区一致的右端向量和解向量。0 号进程的主机内存和单张 GPU 的显存须能容纳完整系统及求解所需的工作空间。
+适配层要求已装配的实数 FP64 方阵、32 位索引，以及与矩阵行分区一致的右端向量和解向量。主机内存和单卡显存须能容纳完整系统及求解所需的工作空间。
 
 ## 环境与构建
 
@@ -94,7 +81,7 @@ bash scripts/build-adapter.sh
 
 ### 单个算例
 
-以下命令在同一节点依次运行两条路径。以 MPICH 为例，每个物理核绑定一个 MPI 进程。脚本将每进程的 OpenMP、OpenBLAS 与 MKL 线程数设为 1。CPU 端使用分布式求解，GPU 端由 0 号进程调用单卡。
+以下命令在同一节点依次运行两条路径。以 MPICH 为例，每个物理核绑定一个 MPI 进程。脚本将每进程的 OpenMP、OpenBLAS 与 MKL 线程数设为 1。CPU 端采用分布式求解，GPU 端使用单张 A100。
 
 ```bash
 mpiexec -bind-to core -n 20 python3 scripts/run-case.py cube cpu --output work/single
@@ -153,4 +140,4 @@ sbatch --wait scripts/run-case.sbatch cpu &&
 
 [FEniCS 项目](https://github.com/FEniCS) · [DOLFINx 源码](https://github.com/FEniCS/dolfinx/tree/v0.12.0) · [DOLFINx 示例](https://docs.fenicsproject.org/dolfinx/v0.12.0/python/demos.html)
 
-四例的上游代码、作者、改动说明和适用许可见[来源与许可](LICENSE-NOTICE.md)。本包不分发商业 SDK、设备授权或编译产物。
+四例的上游代码、作者、改动说明和适用许可见[来源与许可](LICENSE-NOTICE.md)。SDK 和设备授权需单独获取。

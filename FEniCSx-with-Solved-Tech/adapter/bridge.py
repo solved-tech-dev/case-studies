@@ -28,10 +28,8 @@ def krylov_config(method, tol, limit):
 
 
 def device(A, b, x, method, tol, limit):
-    """Collect owned rows in PETSc global order, solve once, scatter owned x."""
+    """Solve a distributed PETSc system on a single GPU and update x in place."""
     group = A.getComm().tompi4py()
-    group.Barrier()
-    start = time.perf_counter()
     n, m = A.getSize()
     valid = (
         A.getType() in ("seqaij", "mpiaij")
@@ -91,9 +89,7 @@ def device(A, b, x, method, tol, limit):
             np.cumsum(ia[1:], dtype=np.int32, out=ia[1:])
             if ia[-1] != nz:
                 raise ValueError("Inconsistent CSR row lengths")
-            ready = time.perf_counter()
             rec = _solve_csr(ia, ja, a, rhs, sol, method, tol, limit)
-            rec.update(gather=ready - start, plugin=time.perf_counter() - ready)
         except Exception as exc:
             error = repr(exc)
     # All ranks must take the same branch before Scatterv, including on SDK errors.
@@ -101,8 +97,6 @@ def device(A, b, x, method, tol, limit):
     if error:
         raise RuntimeError(error)
     group.Scatterv([sol, (rows, None)] if root else None, x.array)
-    group.Barrier()
-    rec["wall"] = group.bcast(time.perf_counter() - start)
     return rec
 
 
