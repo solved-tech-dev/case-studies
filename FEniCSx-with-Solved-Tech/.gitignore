@@ -1,0 +1,16 @@
+/work/
+/build/
+/results/
+__pycache__/
+*.py[cod]
+*.so*
+*.o
+*.npy
+*.log
+*.out
+*.key
+*.lic
+.env
+.DS_Store
+
+.ruff_cache/

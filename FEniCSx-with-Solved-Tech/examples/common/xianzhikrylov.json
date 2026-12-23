@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "matrix_format": "csr",
+  "block_size": 1,
+  "solver": {
+    "method": "fgmres",
+    "preconditioner": "external",
+    "initial_guess": "zero",
+    "relative_tolerance": 1e-8,
+    "max_iterations": 10000,
+    "restart": 30
+  }
+}

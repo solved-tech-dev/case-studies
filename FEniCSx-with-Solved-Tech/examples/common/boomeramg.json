@@ -1,0 +1,20 @@
+{
+  "coarsen_type": "PMIS",
+  "interp_type": "ext+i",
+  "P_max": 4,
+  "strong_threshold": 0.25,
+  "agg_nl": 0,
+  "max_levels": 50,
+  "min_coarse_size": 1,
+  "max_coarse_size": 256,
+  "cycle_type": "V",
+  "max_iter": 1,
+  "tol": 0.0,
+  "no_CF": true,
+  "relax_type_all": "l1scaled-Jacobi",
+  "relax_type_coarse": "l1scaled-Jacobi",
+  "relax_weight_all": 1.0,
+  "grid_sweeps_down": 2,
+  "grid_sweeps_up": 2,
+  "grid_sweeps_coarse": 2
+}

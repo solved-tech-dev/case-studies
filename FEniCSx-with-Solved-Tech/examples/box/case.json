@@ -1,0 +1,10 @@
+{
+  "cells": [
+    168,
+    112,
+    56
+  ],
+  "method": "fgmres",
+  "relative_tolerance": 1e-10,
+  "max_iterations": 100
+}
