@@ -1,0 +1,14 @@
+{
+  "cells": [
+    1024,
+    1024
+  ],
+  "method": "fgmres",
+  "relative_tolerance": 1e-08,
+  "max_iterations": 10000,
+  "newton": {
+    "absolute_tolerance": 1e-06,
+    "relative_tolerance": 1e-06,
+    "max_iterations": 50
+  }
+}
