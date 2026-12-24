@@ -1,0 +1,9 @@
+/build/
+/runs/
+/vendor/*.tar.gz
+__pycache__/
+*.pyc
+*.key
+*.bin
+*.log
+.DS_Store

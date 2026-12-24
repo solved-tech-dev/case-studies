@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.18)
+project(ChronoPanguLU LANGUAGES CXX)
+find_package(Chrono CONFIG REQUIRED)
+find_package(OpenMP REQUIRED)
+find_path(PANGULU_INCLUDE pangulu.h HINTS "$ENV{PANGULU_ROOT}/include" REQUIRED)
+find_library(PANGULU_LIBRARY pangulu HINTS "$ENV{PANGULU_ROOT}/lib" "$ENV{PANGULU_ROOT}/lib64" REQUIRED)
+find_path(CUDA_HEADERS cuda_runtime_api.h HINTS "$ENV{CUDA_INCLUDE}" "$ENV{CUDA_HOME}/include" REQUIRED)
+find_library(CUDART NAMES cudart libcudart.so.12 HINTS "$ENV{CUDA_LIB}" "$ENV{CUDA_HOME}/lib64" "$ENV{CUDA_HOME}/lib" REQUIRED)
+add_executable(chrono_pangulu cases/main.cpp cases/shell/model.cpp cases/wheel/model.cpp
+               cases/crank/model.cpp adapter/pangulu_solver.cpp)
+target_compile_features(chrono_pangulu PRIVATE cxx_std_17)
+target_include_directories(chrono_pangulu PRIVATE adapter ${PANGULU_INCLUDE} ${CUDA_HEADERS})
+target_link_libraries(chrono_pangulu PRIVATE Chrono::Chrono_core OpenMP::OpenMP_CXX ${PANGULU_LIBRARY} ${CUDART})
