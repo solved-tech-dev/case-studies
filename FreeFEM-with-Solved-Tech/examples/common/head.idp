@@ -1,0 +1,5 @@
+load "ffbench"
+int rk=ffstart(0), np=ffstart(1), nn=ffstart(2);
+int leftN=rk*nn/np,rightN=(rk+1)*nn/np;
+real xl=1.*leftN/nn,xr=1.*rightN/nn;
+int[int] labs=[1,rk==np-1?2:9,3,rk==0?4:9];

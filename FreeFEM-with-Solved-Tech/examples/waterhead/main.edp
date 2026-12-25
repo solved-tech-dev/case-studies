@@ -1,0 +1,14 @@
+// Groundwater potential at the prescribed initial free surface, equation Pu.
+include "../common/head.idp"
+int ny=nn/8;
+mesh Th=square(rightN-leftN,ny,[10*(xl+(xr-xl)*x),y*(2.1-1.75*(xl+(xr-xl)*x))],label=labs);
+fespace Vh(Th,P1);
+func height=2.1-1.75*x/10;
+Vh gid=x*nn/10*(ny+1)+y*ny/height;
+int totalN=(nn+1)*(ny+1);
+Vh lift=y*((x>10-1e-8)||(y>height-1e-8));
+varf weak(u,v)=int2d(Th)(dx(u)*dx(v)+dy(u)*dy(v))
+ -int2d(Th)(dx(lift)*dx(v)+dy(lift)*dy(v));
+varf markBC(u,v)=on(2,3,u=1);
+real[int] boundaryFF=markBC(0,Vh,tgv=1);
+include "../common/end.idp"

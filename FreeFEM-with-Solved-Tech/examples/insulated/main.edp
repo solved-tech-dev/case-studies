@@ -1,0 +1,11 @@
+// FreeFEM HPDDM Poisson problem. One zero Dirichlet side, three zero-flux sides.
+include "../common/head.idp"
+mesh Th=square(rightN-leftN,nn,[xl+(xr-xl)*x,y],label=labs);
+fespace Vh(Th,P1);
+Vh gid=x*nn*(nn+1)+y*nn;
+int totalN=(nn+1)*(nn+1);
+varf weak(u,v)=int2d(Th)(dx(u)*dx(v)+dy(u)*dy(v))
+ +int2d(Th)(v);
+varf markBC(u,v)=on(1,u=1);
+real[int] boundaryFF=markBC(0,Vh,tgv=1);
+include "../common/end.idp"

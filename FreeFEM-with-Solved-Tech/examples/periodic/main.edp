@@ -1,0 +1,17 @@
+// All three periodic pairs are identified via the global P2 degree-of-freedom number.
+// A single zero of the analytic field is pinned by PETSc to remove the constant nullspace.
+include "../common/head.idp"
+mesh3 Th=cube(rightN-leftN,nn,nn,[xl+(xr-xl)*x,y,z]);
+fespace Vh(Th,P2);
+int q=2*nn;
+Vh gx=x,gy=y,gz=z,gid;
+for(int i=0;i<Vh.ndof;i++) {
+ int ix=round(q*gx[][i]),iy=round(q*gy[][i]),iz=round(q*gz[][i]);
+ gid[][i]=((ix%q)*q+iy%q)*q+iz%q;
+}
+int totalN=q*q*q;
+func ue=sin(2*pi*x+2*pi/3)*sin(2*pi*y+pi/2)*sin(2*pi*z+4*pi/3);
+varf weak(u,v)=int3d(Th)(dx(u)*dx(v)+dy(u)*dy(v)+dz(u)*dz(v))
+ +int3d(Th)(12*pi*pi*ue*v);
+real[int] boundaryFF(Vh.ndof); boundaryFF=0;
+include "../common/end.idp"
