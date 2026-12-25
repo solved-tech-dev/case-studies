@@ -1,0 +1,10 @@
+// Parallel plates. The embedded electrode surfaces and lifting are set after assembly.
+include "../common/head.idp"
+int nzlay=2*nn/3;
+mesh3 Th=cube(rightN-leftN,nn,nzlay,[0.75*(xl+(xr-xl)*x),0.75*y,0.5*z]);
+fespace Vh(Th,P1);
+Vh gid=(x*nn/0.75*(nn+1)+y*nn/0.75)*(nzlay+1)+2*z*nzlay;
+int totalN=(nn+1)*(nn+1)*(nzlay+1);
+varf weak(u,v)=int3d(Th)(dx(u)*dx(v)+dy(u)*dy(v)+dz(u)*dz(v));
+real[int] boundaryFF(Vh.ndof); boundaryFF=0;
+include "../common/end.idp"

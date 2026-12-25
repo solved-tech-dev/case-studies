@@ -1,0 +1,15 @@
+// Prescribed right flux and bottom Robin exchange with upper and left prescribed values.
+include "../common/head.idp"
+int ny=nn/2;
+mesh Th=square(rightN-leftN,ny,[10*(xl+(xr-xl)*x),5*y],label=labs);
+fespace Vh(Th,P1);
+Vh gid=x*nn/10*(ny+1)+y*ny/5;
+int totalN=(nn+1)*(ny+1);
+func g=5*x+y;
+Vh lift=g*((x<1e-8)||(y>5-1e-8));
+varf weak(u,v)=int2d(Th)(dx(u)*dx(v)+dy(u)*dy(v))+int1d(Th,1)(u*v)
+ -int2d(Th)(dx(lift)*dx(v)+dy(lift)*dy(v))+int1d(Th,2)(5*v)
+ +int1d(Th,1)((g-1-lift)*v);
+varf markBC(u,v)=on(3,4,u=1);
+real[int] boundaryFF=markBC(0,Vh,tgv=1);
+include "../common/end.idp"

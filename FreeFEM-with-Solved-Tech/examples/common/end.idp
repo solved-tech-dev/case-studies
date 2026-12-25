@@ -1,0 +1,7 @@
+matrix AA=weak(Vh,Vh,sym=0);
+real[int] rhs=weak(0,Vh);
+int[int] ii(1),jj(1);
+real[int] vv(1);
+[ii,jj,vv]=AA;
+int nz=entriesFF(ii,jj,vv);
+int doneFF=solveFF(gid[],rhs,totalN,boundaryFF);
