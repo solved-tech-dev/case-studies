@@ -1,0 +1,70 @@
+--- a/hermes_common/tuple.h
++++ b/hermes_common/tuple.h
+@@ -6,4 +6,6 @@
+ #ifndef __HERMES_COMMON_TUPLE_H
+ #define __HERMES_COMMON_TUPLE_H
++
++#include <vector>
+ 
+ /// A vector of values.
+@@ -17,4 +19,7 @@
+ class Tuple: public std::vector<T> {
+ public:
++  using std::vector<T>::push_back;
++  using std::vector<T>::reserve;
++
+   /// A default constructor. Creates an empty vector.
+   explicit Tuple() {};
+--- a/src/ref_selectors/optimum_selector.cpp
++++ b/src/ref_selectors/optimum_selector.cpp
+@@ -36,5 +36,5 @@
+       case H2D_HP_ANISO_P: return "HP_ANISO_P";
+       case H2D_HP_ANISO: return "HP_ANISO";
+-      default: error("Invalid adapt type %d.", cand_list); return false;
++      default: error("Invalid adapt type %d.", cand_list); return "";
+     }
+   }
+--- a/src/views/scalar_view.h
++++ b/src/views/scalar_view.h
+@@ -206,7 +206,7 @@
+   static const double zfar;     ///< Distance of the Far clipping plane of the viewing frustum from the camera.
+ #else
+-	static const int fovy = 50;        ///< Field of view in the vertical direction (in degrees).
+-  static const double znear = 0.05;  ///< Distance of the near clipping plane of the viewing frustum from the camera.
+-  static const double zfar = 10;     ///< Distance of the Far clipping plane of the viewing frustum from the camera.
++	static constexpr int fovy = 50;        ///< Field of view in the vertical direction (in degrees).
++  static constexpr double znear = 0.05;  ///< Distance of the near clipping plane of the viewing frustum from the camera.
++  static constexpr double zfar = 10;     ///< Distance of the Far clipping plane of the viewing frustum from the camera.
+ #endif
+ 
+@@ -253,4 +253,5 @@
+ public:
+   ScalarView(const char* title = "ScalarView", DEFAULT_WINDOW_POS) {}
++  ScalarView(const char*, WinGeom*) {}
+   virtual ~ScalarView() {}
+   void show(MeshFunction* sln, double eps = H2D_EPS_NORMAL, int item = H2D_FN_VAL_0,
+--- a/src/views/order_view.h
++++ b/src/views/order_view.h
+@@ -76,4 +76,5 @@
+ public:
+   OrderView(const char* title = "OrderView", DEFAULT_WINDOW_POS) {}
++  OrderView(const char*, WinGeom*) {}
+   void show(Space* space)
+      { verbose("OrderView: Hermes2D compiled without OpenGL support, skipping visualization."); }
+--- a/src/views/vector_view.h
++++ b/src/views/vector_view.h
+@@ -76,4 +76,5 @@
+ public:
+   VectorView(const char* title = "VectorView", DEFAULT_WINDOW_POS) {}
++  VectorView(const char*, WinGeom*) {}
+   void show(MeshFunction* vsln, double eps = H2D_EPS_NORMAL)
+      { verbose("VectorView: Hermes2D compiled without OpenGL support, skipping visualization."); }
+--- a/hermes_common/solvers.h
++++ b/hermes_common/solvers.h
+@@ -29,5 +29,5 @@
+     bool _solve(Matrix *mat, double *res)
+     {
+-        _solve(mat, res, 1e-6, 1000);
++        return _solve(mat, res, 1e-6, 1000);
+     }
+     bool _solve(Matrix *mat, double *res,
