@@ -1,0 +1,1 @@
+"""Three static elasticity problems."""

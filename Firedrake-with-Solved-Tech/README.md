@@ -1,4 +1,13 @@
-# Firedrake 接入 LinglongAMG
+# Firedrake 求解器适配与算例
+
+| 求解器与运行说明 | 算例 | 测试环境 | 运行目录 |
+| --- | --- | --- | --- |
+| [LinglongAMG](#firedrake-接入-linglongamg) | 二维热扩散、二维 Poisson（P1、P2）、三维拉伸网格 Poisson | Firedrake 2026.10.0、PETSc 3.26.0 | 当前目录 |
+| [PanguLU](PanguLU/README.md) | 三维方杆扭转、悬臂梁弯曲、二维线弹性 | Firedrake 2025.10.4、PETSc 3.24.3 | `PanguLU/` |
+
+两套适配分别使用各自的依赖环境和脚本。运行 PanguLU 算例前，请先执行 `cd PanguLU`，再按[构建与运行说明](PanguLU/README.md#构建与运行)操作。使用 LinglongAMG 时，直接在当前目录按下文操作。
+
+## Firedrake 接入 LinglongAMG
 
 本包提供 Firedrake 2026.10.0 的 Python／C++ 适配层、四个有限元算例及三条独立基准路线。Firedrake 组装显式矩阵，`LinglongAMGSolver` 提取 PETSc AIJ 数据，经公开 C 接口交由 LinglongAMG 求解，再将结果写回 Firedrake `Function`。
 

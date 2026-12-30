@@ -1,0 +1,12 @@
+/build/
+/runs/
+/vendor/download.*/
+__pycache__/
+*.py[cod]
+*.npz
+*.bin
+*.log
+*.key
+*.license
+.DS_Store
+/vendor/firedrake-*.tar.gz
